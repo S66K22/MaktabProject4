@@ -9,7 +9,12 @@ class QuoteResult(BaseModel):
     model_config = ConfigDict(str_strip_whitespace=True)
 
     asset: str = Field(min_length=1)
+    instrument_id: str | None = None
+    source_label: str | None = None
+    table_name: str | None = None
+    source_time_raw: str | None = None
     purity: int | None = Field(default=None, ge=1, le=24)
+    fineness: Literal[740, 750] | None = None
     amount: Decimal | None = Field(default=None, gt=0)
 
     currency: str | None = Field(default=None, min_length=1)
