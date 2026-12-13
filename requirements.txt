@@ -3,3 +3,8 @@ pydantic
 ruff
 isort
 pytest
+requests
+beautifulsoup4
+lxml
+tzdata
+jdatetime

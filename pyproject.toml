@@ -7,7 +7,18 @@ authors = [
     { name = "saeed", email = "kermoonshahi@outlook.com" }
 ]
 requires-python = ">=3.13"
-dependencies = []
+dependencies = [
+    "beautifulsoup4>=4.15.0",
+    "black>=26.12.0",
+    "isort>=9.0.2",
+    "jdatetime>=6.1.1",
+    "lxml>=6.2.1",
+    "pydantic>=2.14.4",
+    "pytest>=9.2.0",
+    "requests>=2.34.2",
+    "ruff>=0.17.7",
+    "tzdata>=2026.6",
+]
 
 [project.scripts]
 project-4 = "project_4:main"
