@@ -25,7 +25,9 @@ FIXTURE_SOURCES = {
 
 TABLES_BY_URL = {
     FIXTURE_SOURCES[FIXTURE_NAMES["gold"]]: (
-        "قیمت طلا", "مظنه / مثقال طلا", "قیمت آبشده",
+        "قیمت طلا",
+        "مظنه / مثقال طلا",
+        "قیمت آبشده",
     ),
     FIXTURE_SOURCES[FIXTURE_NAMES["currency"]]: ("عنوان",),
 }
@@ -85,7 +87,9 @@ class HtmlParse:
             try:
                 data = self.read_fixture(fixture_path)
             except OSError as fixture_exc:
-                raise ValueError(f"Cannot read fixture: {resolved_path}") from fixture_exc
+                raise ValueError(
+                    f"Cannot read fixture: {resolved_path}"
+                ) from fixture_exc
 
             if data["source_url"] != url:
                 raise ValueError("Fixture source URL does not match requested URL")
@@ -166,7 +170,9 @@ class HtmlParse:
             r"[A-Za-z0-9_-]+", instrument
         ):
             raise ValueError("Invalid instrument identifier for metadata lookup")
-        if instrument.lower() in {Path(name).stem.lower() for name in FIXTURE_NAMES.values()}:
+        if instrument.lower() in {
+            Path(name).stem.lower() for name in FIXTURE_NAMES.values()
+        }:
             raise ValueError("Instrument identifier conflicts with market fixture")
         return self._resolve_fixture_path(f"{instrument}.json")
 
@@ -180,7 +186,9 @@ class HtmlParse:
         for field in ("currency", "unit"):
             value = metadata.get(field)
             if not isinstance(value, str) or not value.strip():
-                raise ValueError(f"Instrument metadata {field} must be a nonempty string")
+                raise ValueError(
+                    f"Instrument metadata {field} must be a nonempty string"
+                )
         return {
             **metadata,
             "instrument": instrument,
@@ -197,7 +205,9 @@ class HtmlParse:
         except FileNotFoundError:
             pass
         except (OSError, ValueError) as exc:
-            logging.warning("Invalid metadata cache for %s; refreshing: %s", instrument, exc)
+            logging.warning(
+                "Invalid metadata cache for %s; refreshing: %s", instrument, exc
+            )
 
         metadata = self.get_currency_and_unit(
             url=f"https://www.tgju.org/profile/{instrument}",
@@ -266,30 +276,33 @@ class HtmlParse:
                     )
                     # Keep price-level records even when enrichment fails.
                     self.records.append(record)
-                    if (
-                        data["retrieval_timestamp"] is None
-                        or not data["source_url"]
-                    ):
-                        self.errors.append({
-                            "instrument_id": instrument,
-                            "table": name,
-                            "reason": "missing_unit_currency_or_retrieval_provenance",
-                        })
+                    if data["retrieval_timestamp"] is None or not data["source_url"]:
+                        self.errors.append(
+                            {
+                                "instrument_id": instrument,
+                                "table": name,
+                                "reason": "missing_unit_currency_or_retrieval_provenance",
+                            }
+                        )
                         continue
                     try:
                         metadata = self._get_instrument_metadata(instrument, timeout)
                     except (OSError, ValueError, requests.RequestException) as exc:
-                        self.errors.append({
-                            "table": name,
-                            "instrument_id": instrument,
-                            "reason": "metadata_error",
-                            "detail": str(exc),
-                        })
+                        self.errors.append(
+                            {
+                                "table": name,
+                                "instrument_id": instrument,
+                                "reason": "metadata_error",
+                                "detail": str(exc),
+                            }
+                        )
                         continue
                     purity = (
                         24
                         if label == "طلای 24 عیار"
-                        else 18 if "18 عیار" in label else None
+                        else 18
+                        if "18 عیار" in label
+                        else None
                     )
                     fineness = (
                         740 if "/ 740" in label else 750 if "/ 750" in label else None
@@ -353,10 +366,14 @@ class HtmlParse:
 
             # Do not borrow the value belonging to a later label.
             value = label.find_next_sibling()
-            if value is None or value.name != "span" or "value" not in value.get("class", []):
+            if (
+                value is None
+                or value.name != "span"
+                or "value" not in value.get("class", [])
+            ):
                 continue
             cleaned = " ".join(value.get_text(" ", strip=True).split())
-            cleaned = cleaned.strip('"\'«»“”‘’ ').strip()
+            cleaned = cleaned.strip("\"'«»“”‘’ ").strip()
             if cleaned:
                 metadata[field] = cleaned
             if metadata["unit"] and metadata["currency"]:
