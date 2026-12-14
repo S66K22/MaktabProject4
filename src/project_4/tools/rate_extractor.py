@@ -13,7 +13,7 @@ from bs4 import BeautifulSoup
 
 from project_4.domain.quote_result import QuoteResult
 
-TABLES = ("قیمت طلا", "مظنه / مثقال طلا", "قیمت آبشده")
+TABLES = ("قیمت طلا", "مظنه / مثقال طلا", "قیمت آبشده", "عنوان")
 DIGITS = str.maketrans("۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩", "01234567890123456789")
 
 
@@ -29,7 +29,6 @@ class HtmlParse:
     ):
         self.fixture_path = Path(fixture_path)
         self.content = b""
-        self.soup = None
         self.tehran_tz = ZoneInfo("Asia/Tehran")
         self.mode = "fixture"
         self.source_url = "https://www.tgju.org/gold-chart"
@@ -83,12 +82,10 @@ class HtmlParse:
             self.source_url = metadata["source_url"]
         self.content = content
 
-    def create_soup(self):
+    def read_table(self):
         if not self.content.strip():
             raise ValueError("Load nonempty content first")
-        self.soup = BeautifulSoup(self.content, "lxml")
-
-    def read_table(self):
+        soup = BeautifulSoup(self.content, "lxml")
         if self.soup is None:
             raise ValueError("Call create_soup first")
         self.records, self.errors = [], []
@@ -242,7 +239,7 @@ class HtmlParse:
 
 if __name__ == "__main__":
     parser = HtmlParse()
-    parser.read_html_page_content("https://www.tgju.org/gold-chart")
+    parser.read_html_page_content("https://www.tgju.org/currency")
     parser.create_soup()
     tables = parser.read_table()
     print(tables)
