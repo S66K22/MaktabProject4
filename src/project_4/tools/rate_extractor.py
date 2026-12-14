@@ -38,7 +38,7 @@ class HtmlParse:
         self.errors = []
 
     def read_html_page_content(self, url, timeout=15):
-        self.content, self.soup, self.retrieval_timestamp = b"", None, None
+        self.content, self.retrieval_timestamp = b"", None
         try:
             response = requests.get(url, timeout=timeout)
             response.raise_for_status()
@@ -67,7 +67,7 @@ class HtmlParse:
             logging.warning("Loaded live data; fixture save failed: %s", exc)
 
     def read_fixture(self):
-        self.content, self.soup, self.retrieval_timestamp = b"", None, None
+        self.content, self.retrieval_timestamp = b"", None
         content = self.fixture_path.read_bytes()
         if not content.strip():
             raise ValueError("Empty fixture")
@@ -82,15 +82,15 @@ class HtmlParse:
             self.source_url = metadata["source_url"]
         self.content = content
 
-    def read_table(self):
+    def read_table(self, url: str, timeout: int = 15):
+        self.read_html_page_content(url, timeout)
         if not self.content.strip():
             raise ValueError("Load nonempty content first")
         soup = BeautifulSoup(self.content, "lxml")
-        if self.soup is None:
-            raise ValueError("Call create_soup first")
+
         self.records, self.errors = [], []
         quotes, found, seen = [], set(), set()
-        for table in self.soup.select("table.data-table.market-table"):
+        for table in soup.select("table.data-table.market-table"):
             heading = table.find("th")
             name = normalize(heading.get_text(" ", strip=True)) if heading else ""
             if name not in TABLES:
@@ -140,7 +140,11 @@ class HtmlParse:
                     self.records.append(record)
                     metadata = {}
                     json_path = self.fixture_path.parent / f"{instrument}.json"
-                    if json_path.exists():
+                    if not json_path.exists():
+                        metadata = self.get_currency_and_unit(
+                            url=f"https://www.tgju.org/profile/{instrument}"
+                        )
+                    else:
                         with open(
                             f"{self.fixture_path.parent}/{instrument}.json",
                             "r",
@@ -171,7 +175,7 @@ class HtmlParse:
                     quotes.append(
                         QuoteResult(
                             **record,
-                            asset="gold",
+                            asset="currency" if name == "عنوان" else "gold",
                             purity=purity,
                             fineness=fineness,
                             currency=metadata["currency"],
@@ -198,10 +202,14 @@ class HtmlParse:
                 self.errors.append({"table": name, "reason": "missing_table"})
         return quotes
 
-    def get_currency_and_unit(self):
+    def get_currency_and_unit(self, url: str, timeout: int = 15):
+        self.read_html_page_content(url, timeout)
+        if not self.content.strip():
+            raise ValueError("Load nonempty content first")
+        soup = BeautifulSoup(self.content, "lxml")
         unit = None
         currency = None
-        for label in self.soup.find_all("span", class_="label"):
+        for label in soup.find_all("span", class_="label"):
             if "واحد حجمی :" in label.get_text(strip=True):
                 value = label.find_next_sibling("span", class_="value")
 
@@ -226,6 +234,8 @@ class HtmlParse:
         ) as file:
             json.dump(data, file, ensure_ascii=False, indent=4)
 
+        return data
+
 
 # for url in ["https://www.tgju.org/profile/geram18", "https://www.tgju.org/profile/gold_740k",
 #             "https://www.tgju.org/profile/geram24", "https://www.tgju.org/profile/gold_mini_size",
@@ -239,7 +249,9 @@ class HtmlParse:
 
 if __name__ == "__main__":
     parser = HtmlParse()
-    parser.read_html_page_content("https://www.tgju.org/currency")
-    parser.create_soup()
-    tables = parser.read_table()
+    tables = parser.read_table("https://www.tgju.org/currency")
     print(tables)
+
+
+'https://www.tgju.org/profile/price_dollar_rl/'
+'https://www.tgju.org/profile/price_dollar_rl'
