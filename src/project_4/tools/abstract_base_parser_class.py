@@ -1,21 +1,30 @@
+"""Shared HTTP retrieval, fixture persistence and parser contract."""
+
+import hashlib
 import json
 import logging
 from abc import ABC, abstractmethod
 from datetime import datetime
 from pathlib import Path
+from typing import TYPE_CHECKING
 from zoneinfo import ZoneInfo
 
 import requests
+
+if TYPE_CHECKING:
+    from project_4.domain.quote_result import QuoteResult
 
 FIXTURE_NAMES = {
     "gold": "gold-chart.html",
     "currency": "currency.html",
     "coin": "coin.html",
+    "gold-coin": "estjt.html",
 }
 FIXTURE_SOURCES = {
     FIXTURE_NAMES["gold"]: "https://www.tgju.org/gold-chart",
     FIXTURE_NAMES["currency"]: "https://www.tgju.org/currency",
     FIXTURE_NAMES["coin"]: "https://www.tgju.org/coin",
+    FIXTURE_NAMES["gold-coin"]: "https://www.estjt.ir/",
 }
 
 
@@ -33,6 +42,8 @@ TABLES = tuple(name for names in TABLES_BY_URL.values() for name in names)
 
 
 class BaseParser(ABC):
+    """Share retrieval and diagnostics; subclasses own source-specific parsing."""
+
     def __init__(self, fixture_base_path="src/data/fixtures"):
         self.tehran_tz = ZoneInfo("Asia/Tehran")
         self.records = []
@@ -56,7 +67,9 @@ class BaseParser(ABC):
 
         return resolved_path
 
-    def read_html_page_content(self, url, fixture_path, timeout=15):
+    def read_html_page_content(
+        self, url: str, fixture_path: str | Path, timeout: int = 15
+    ) -> dict:
         resolved_path = self._resolve_fixture_path(fixture_path)
         expected_url = FIXTURE_SOURCES.get(resolved_path.name)
         is_market_request = url in FIXTURE_SOURCES.values()
@@ -96,16 +109,18 @@ class BaseParser(ABC):
         if is_market_request:
             try:
                 resolved_path.parent.mkdir(parents=True, exist_ok=True)
-                resolved_path.write_bytes(content)
+                # Write provenance first: a partial update is detectable by its hash.
                 resolved_path.with_suffix(".json").write_text(
                     json.dumps(
                         {
                             "source_url": url,
                             "retrieved_at": retrieval_timestamp.isoformat(),
+                            "content_sha256": hashlib.sha256(content).hexdigest(),
                         }
                     ),
                     encoding="utf-8",
                 )
+                resolved_path.write_bytes(content)
             except OSError as exc:
                 logging.warning("Loaded live data; fixture save failed: %s", exc)
 
@@ -118,7 +133,7 @@ class BaseParser(ABC):
             "fixture_path": resolved_path,
         }
 
-    def read_fixture(self, fixture_path: str | Path):
+    def read_fixture(self, fixture_path: str | Path) -> dict:
         fixture_path = self._resolve_fixture_path(fixture_path)
         content = fixture_path.read_bytes()
         if not content.strip():
@@ -131,6 +146,13 @@ class BaseParser(ABC):
         metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
         if not isinstance(metadata, dict):
             raise ValueError("Fixture metadata must be a JSON object")
+
+        # Old fixtures remain readable; new ones detect mismatched HTML/provenance.
+        if (
+            "content_sha256" in metadata
+            and metadata["content_sha256"] != hashlib.sha256(content).hexdigest()
+        ):
+            raise ValueError("Fixture content does not match provenance checksum")
 
         retrieved_at = metadata.get("retrieved_at")
         if not isinstance(retrieved_at, str) or not retrieved_at.strip():
@@ -158,5 +180,8 @@ class BaseParser(ABC):
         }
 
     @abstractmethod
-    def read_table(self, url: str, fixture_path: str | Path, timeout: int = 15):
-        pass
+    def read_table(
+        self, url: str, fixture_path: str | Path, timeout: int = 15
+    ) -> "list[QuoteResult]":
+        """Return validated quotes; collect row-level diagnostics in self.errors."""
+        raise NotImplementedError
