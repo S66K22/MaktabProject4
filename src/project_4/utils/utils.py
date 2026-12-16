@@ -19,6 +19,8 @@ persian_months = {
     "اسفند": 12,
 }
 
+DIGITS = str.maketrans("۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩", "01234567890123456789")
+
 
 def translate_fa_number_to_eng(number: str) -> str:
     translation_table = str.maketrans("۰۱۲۳۴۵۶۷۸۹", "0123456789")
@@ -66,3 +68,7 @@ def extract_fineness_karat(text: str):
         fineness = None
 
     return karat, fineness
+
+
+def normalize(text):
+    return " ".join(text.translate(DIGITS).replace("ي", "ی").replace("ك", "ک").split())

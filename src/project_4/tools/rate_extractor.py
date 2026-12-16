@@ -13,13 +13,18 @@ import requests
 from bs4 import BeautifulSoup
 
 from project_4.domain.quote_result import QuoteResult
+from project_4.tools.abstract_base_parser_class import BaseParser
+from project_4.utils.utils import normalize
 
-DIGITS = str.maketrans("۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩", "01234567890123456789")
-
-FIXTURE_NAMES = {"gold": "gold-chart.html", "currency": "currency.html"}
+FIXTURE_NAMES = {
+    "gold": "gold-chart.html",
+    "currency": "currency.html",
+    "coin": "coin.html",
+}
 FIXTURE_SOURCES = {
     FIXTURE_NAMES["gold"]: "https://www.tgju.org/gold-chart",
     FIXTURE_NAMES["currency"]: "https://www.tgju.org/currency",
+    FIXTURE_NAMES["coin"]: "https://www.tgju.org/coin",
 }
 
 
@@ -30,140 +35,13 @@ TABLES_BY_URL = {
         "قیمت آبشده",
     ),
     FIXTURE_SOURCES[FIXTURE_NAMES["currency"]]: ("عنوان",),
+    FIXTURE_SOURCES[FIXTURE_NAMES["coin"]]: ("قیمت نقدی", "قیمت تک فروشی"),
 }
 # Keep the aggregate for compatibility; parsing uses TABLES_BY_URL.
 TABLES = tuple(name for names in TABLES_BY_URL.values() for name in names)
 
 
-def normalize(text):
-    return " ".join(text.translate(DIGITS).replace("ي", "ی").replace("ك", "ک").split())
-
-
-class HtmlParse:
-    def __init__(self, fixture_base_path="src/data/fixtures"):
-        self.tehran_tz = ZoneInfo("Asia/Tehran")
-        self.records = []
-        self.errors = []
-        self.fixture_base_path = Path(fixture_base_path)
-
-    def _resolve_fixture_path(self, fixture_path: str | Path) -> Path:
-        if isinstance(fixture_path, str):
-            fixture_path = Path(fixture_path)
-        elif not isinstance(fixture_path, Path):
-            raise TypeError("Invalid fixture path type")
-
-        if fixture_path.is_absolute():
-            raise ValueError("Absolute fixture paths are not allowed")
-
-        base_path = self.fixture_base_path.resolve()
-        resolved_path = (base_path / fixture_path).resolve()
-
-        if not resolved_path.is_relative_to(base_path):
-            raise ValueError("Fixture path escapes the fixture directory")
-
-        return resolved_path
-
-    def read_html_page_content(self, url, fixture_path, timeout=15):
-        resolved_path = self._resolve_fixture_path(fixture_path)
-        expected_url = FIXTURE_SOURCES.get(resolved_path.name)
-        is_market_request = url in FIXTURE_SOURCES.values()
-
-        # A reserved market fixture must only be used with its own URL.
-        if (expected_url is not None or is_market_request) and expected_url != url:
-            raise ValueError("Market URL and fixture filename do not match")
-
-        try:
-            response = requests.get(url, timeout=timeout)
-            response.raise_for_status()
-        except requests.RequestException as exc:
-            if not is_market_request:
-                raise ValueError(f"Live profile retrieval failed: {url}") from exc
-
-            logging.warning("Live load failed; trying fixture: %s", exc)
-            if not resolved_path.is_file():
-                raise ValueError(f"No fixture found: {resolved_path}") from exc
-
-            # Pass the original relative path, not the resolved absolute path.
-            try:
-                data = self.read_fixture(fixture_path)
-            except OSError as fixture_exc:
-                raise ValueError(
-                    f"Cannot read fixture: {resolved_path}"
-                ) from fixture_exc
-
-            if data["source_url"] != url:
-                raise ValueError("Fixture source URL does not match requested URL")
-            return data
-
-        if not response.content.strip():
-            raise ValueError("Empty response")
-        content = response.content
-        retrieval_timestamp = datetime.now(self.tehran_tz)
-
-        if is_market_request:
-            try:
-                resolved_path.parent.mkdir(parents=True, exist_ok=True)
-                resolved_path.write_bytes(content)
-                resolved_path.with_suffix(".json").write_text(
-                    json.dumps(
-                        {
-                            "source_url": url,
-                            "retrieved_at": retrieval_timestamp.isoformat(),
-                        }
-                    ),
-                    encoding="utf-8",
-                )
-            except OSError as exc:
-                logging.warning("Loaded live data; fixture save failed: %s", exc)
-
-        return {
-            "content": content,
-            "mode": "live",
-            "source_url": url,
-            "metadata": {},
-            "retrieval_timestamp": retrieval_timestamp,
-            "fixture_path": resolved_path,
-        }
-
-    def read_fixture(self, fixture_path: str | Path):
-        fixture_path = self._resolve_fixture_path(fixture_path)
-        content = fixture_path.read_bytes()
-        if not content.strip():
-            raise ValueError("Empty fixture")
-
-        metadata_path = fixture_path.with_suffix(".json")
-        if not metadata_path.is_file():
-            raise ValueError("Fixture provenance file is missing")
-
-        metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
-        if not isinstance(metadata, dict):
-            raise ValueError("Fixture metadata must be a JSON object")
-
-        retrieved_at = metadata.get("retrieved_at")
-        if not isinstance(retrieved_at, str) or not retrieved_at.strip():
-            raise ValueError("Fixture retrieved_at must be a nonempty string")
-
-        retrieval_timestamp = datetime.fromisoformat(retrieved_at)
-        if retrieval_timestamp.utcoffset() is None:
-            raise ValueError("Fixture timestamp needs timezone")
-
-        source_url = metadata.get("source_url")
-        if not isinstance(source_url, str) or not source_url.strip():
-            raise ValueError("Fixture source_url must be a nonempty string")
-
-        expected_url = FIXTURE_SOURCES.get(fixture_path.name)
-        if expected_url is not None and source_url != expected_url:
-            raise ValueError("Fixture source URL does not match fixture filename")
-
-        return {
-            "content": content,
-            "mode": "fixture",
-            "source_url": source_url,
-            "metadata": metadata,
-            "retrieval_timestamp": retrieval_timestamp,
-            "fixture_path": fixture_path,
-        }
-
+class TGJUHtmlParser(BaseParser):
     def _instrument_metadata_path(self, instrument: str) -> Path:
         """Use one cache directory and reject unsafe or reserved identifiers."""
         if not isinstance(instrument, str) or not re.fullmatch(
@@ -300,9 +178,7 @@ class HtmlParse:
                     purity = (
                         24
                         if label == "طلای 24 عیار"
-                        else 18
-                        if "18 عیار" in label
-                        else None
+                        else 18 if "18 عیار" in label else None
                     )
                     fineness = (
                         740 if "/ 740" in label else 750 if "/ 750" in label else None
@@ -391,8 +267,18 @@ class HtmlParse:
 
 
 if __name__ == "__main__":
-    parser = HtmlParse()
+    parser = TGJUHtmlParser()
     tables = parser.read_table(
         "https://www.tgju.org/currency", FIXTURE_NAMES["currency"]
     )
     print(tables)
+    print("=" * 35)
+    # tables = parser.read_table(
+    #     FIXTURE_SOURCES[FIXTURE_NAMES["gold"]], FIXTURE_NAMES["gold"]
+    # )
+    # print(tables)
+    # print("=" * 35)
+    # tables = parser.read_table(
+    #     FIXTURE_SOURCES[FIXTURE_NAMES["coin"]], FIXTURE_NAMES["coin"]
+    # )
+    # print(tables)
