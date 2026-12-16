@@ -3,42 +3,22 @@
 import json
 import logging
 import re
-from datetime import datetime
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from urllib.parse import urlparse
-from zoneinfo import ZoneInfo
 
 import requests
 from bs4 import BeautifulSoup
 
 from project_4.domain.quote_result import QuoteResult
-from project_4.tools.abstract_base_parser_class import BaseParser
+from project_4.tools.abstract_base_parser_class import (
+    FIXTURE_NAMES,
+    FIXTURE_SOURCES,
+    TABLES,
+    TABLES_BY_URL,
+    BaseParser,
+)
 from project_4.utils.utils import normalize
-
-FIXTURE_NAMES = {
-    "gold": "gold-chart.html",
-    "currency": "currency.html",
-    "coin": "coin.html",
-}
-FIXTURE_SOURCES = {
-    FIXTURE_NAMES["gold"]: "https://www.tgju.org/gold-chart",
-    FIXTURE_NAMES["currency"]: "https://www.tgju.org/currency",
-    FIXTURE_NAMES["coin"]: "https://www.tgju.org/coin",
-}
-
-
-TABLES_BY_URL = {
-    FIXTURE_SOURCES[FIXTURE_NAMES["gold"]]: (
-        "قیمت طلا",
-        "مظنه / مثقال طلا",
-        "قیمت آبشده",
-    ),
-    FIXTURE_SOURCES[FIXTURE_NAMES["currency"]]: ("عنوان",),
-    FIXTURE_SOURCES[FIXTURE_NAMES["coin"]]: ("قیمت نقدی", "قیمت تک فروشی"),
-}
-# Keep the aggregate for compatibility; parsing uses TABLES_BY_URL.
-TABLES = tuple(name for names in TABLES_BY_URL.values() for name in names)
 
 
 class TGJUHtmlParser(BaseParser):
@@ -94,12 +74,19 @@ class TGJUHtmlParser(BaseParser):
         )
         return self._validate_instrument_metadata(metadata, instrument)
 
-    def read_table(self, url: str, fixture_path: str | Path, timeout: int = 15):
+    def read_table(
+        self, url: str, fixture_path: str | Path, timeout: int = 15
+    ) -> list[QuoteResult]:
         # Diagnostics belong to this attempt, even if retrieval fails.
         self.records, self.errors = [], []
         if url not in TABLES_BY_URL:
             raise ValueError(f"Unsupported market URL: {url}")
         expected_tables = TABLES_BY_URL[url]
+        asset = {
+            FIXTURE_SOURCES[FIXTURE_NAMES["gold"]]: "gold",
+            FIXTURE_SOURCES[FIXTURE_NAMES["currency"]]: "currency",
+            FIXTURE_SOURCES[FIXTURE_NAMES["coin"]]: "coin",
+        }[url]
 
         data = self.read_html_page_content(url, fixture_path, timeout)
         if not data["content"].strip():
@@ -135,7 +122,9 @@ class TGJUHtmlParser(BaseParser):
                 try:
                     if len(values) <= max(price_index, time_index) or not label:
                         raise ValueError("Incomplete row")
-                    if instrument in seen:
+                    # Cash and retail quotes can share the same instrument ID.
+                    quote_key = (name, instrument) if asset == "coin" else instrument
+                    if quote_key in seen:
                         raise ValueError("Duplicate instrument")
                     amount = Decimal(
                         normalize(values[price_index])
@@ -178,14 +167,16 @@ class TGJUHtmlParser(BaseParser):
                     purity = (
                         24
                         if label == "طلای 24 عیار"
-                        else 18 if "18 عیار" in label else None
+                        else 18
+                        if "18 عیار" in label
+                        else None
                     )
                     fineness = (
                         740 if "/ 740" in label else 750 if "/ 750" in label else None
                     )
                     quote = QuoteResult(
                         **record,
-                        asset="currency" if name == "عنوان" else "gold",
+                        asset=asset,
                         purity=purity,
                         fineness=fineness,
                         currency=metadata["currency"],
@@ -199,7 +190,7 @@ class TGJUHtmlParser(BaseParser):
                     )
                     quotes.append(quote)
                     # A failed row must not block a later valid duplicate.
-                    seen.add(instrument)
+                    seen.add(quote_key)
                 except (ValueError, InvalidOperation) as exc:
                     self.errors.append(
                         {
@@ -266,19 +257,14 @@ class TGJUHtmlParser(BaseParser):
         return metadata
 
 
+# Compatibility for callers and tests using the original class name.
+HtmlParse = TGJUHtmlParser
+
+
 if __name__ == "__main__":
     parser = TGJUHtmlParser()
-    tables = parser.read_table(
-        "https://www.tgju.org/currency", FIXTURE_NAMES["currency"]
+    print(
+        parser.read_table(
+            FIXTURE_SOURCES[FIXTURE_NAMES["currency"]], FIXTURE_NAMES["currency"]
+        )
     )
-    print(tables)
-    print("=" * 35)
-    # tables = parser.read_table(
-    #     FIXTURE_SOURCES[FIXTURE_NAMES["gold"]], FIXTURE_NAMES["gold"]
-    # )
-    # print(tables)
-    # print("=" * 35)
-    # tables = parser.read_table(
-    #     FIXTURE_SOURCES[FIXTURE_NAMES["coin"]], FIXTURE_NAMES["coin"]
-    # )
-    # print(tables)
