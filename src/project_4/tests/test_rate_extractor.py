@@ -10,12 +10,8 @@ import pytest
 import requests
 
 from project_4.tools import rate_extractor as extractor
-from project_4.tools.rate_extractor import (
-    FIXTURE_NAMES,
-    TABLES_BY_URL,
-    HtmlParse,
-    normalize,
-)
+from project_4.tools.abstract_base_parser_class import FIXTURE_NAMES, TABLES_BY_URL
+from project_4.tools.rate_extractor import TGJUHtmlParser, normalize
 
 GOLD = "https://www.tgju.org/gold-chart"
 CURRENCY = "https://www.tgju.org/currency"
@@ -72,7 +68,7 @@ def offline(monkeypatch):
 
 @pytest.fixture
 def parser(tmp_path):
-    return HtmlParse(fixture_base_path=tmp_path)
+    return TGJUHtmlParser(fixture_base_path=tmp_path)
 
 
 def mock_fetch(monkeypatch, pages):
@@ -645,7 +641,7 @@ def test_profile_no_fallback_even_if_html_exists(parser, monkeypatch):
 
 
 def test_profile_creates_cache_directory(tmp_path, monkeypatch):
-    parser = HtmlParse(tmp_path / "new" / "fixtures")
+    parser = TGJUHtmlParser(tmp_path / "new" / "fixtures")
     url = PROFILE + "geram24"
     mock_fetch(monkeypatch, {url: profile()})
     parser.get_currency_and_unit(url, "geram24.html")
