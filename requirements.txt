@@ -8,3 +8,16 @@ beautifulsoup4
 lxml
 tzdata
 jdatetime
+paddlepaddle 
+paddleocr
+ipykernel
+transformers
+google-genai
+python-dotenv
+langchain-community 
+jq 
+langchain-text-splitters 
+langchain-huggingface 
+sentence-transformers 
+langchain-qdrant 
+qdrant-client
