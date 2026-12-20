@@ -8,8 +8,8 @@ beautifulsoup4
 lxml
 tzdata
 jdatetime
-paddlepaddle 
-paddleocr
+# paddlepaddle 
+# paddleocr
 ipykernel
 transformers
 google-genai
@@ -21,3 +21,5 @@ langchain-huggingface
 sentence-transformers 
 langchain-qdrant 
 qdrant-client
+# openai 
+langchain-openai
