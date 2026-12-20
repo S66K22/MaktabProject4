@@ -7,11 +7,9 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 
 from project_4.domain.quote_result import QuoteResult
-from project_4.tools.abstract_base_parser_class import (
-    FIXTURE_NAMES,
-    FIXTURE_SOURCES,
-    BaseParser,
-)
+from project_4.tools.abstract_base_parser_class import (FIXTURE_NAMES,
+                                                        FIXTURE_SOURCES,
+                                                        BaseParser)
 from project_4.utils.utils import normalize
 
 ESTJT_URL = FIXTURE_SOURCES[FIXTURE_NAMES["gold-coin"]]

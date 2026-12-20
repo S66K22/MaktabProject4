@@ -11,13 +11,10 @@ import requests
 from bs4 import BeautifulSoup
 
 from project_4.domain.quote_result import QuoteResult
-from project_4.tools.abstract_base_parser_class import (
-    FIXTURE_NAMES,
-    FIXTURE_SOURCES,
-    TABLES,
-    TABLES_BY_URL,
-    BaseParser,
-)
+from project_4.tools.abstract_base_parser_class import (FIXTURE_NAMES,
+                                                        FIXTURE_SOURCES,
+                                                        TABLES, TABLES_BY_URL,
+                                                        BaseParser)
 from project_4.utils.utils import normalize
 
 
@@ -167,9 +164,7 @@ class TGJUHtmlParser(BaseParser):
                     purity = (
                         24
                         if label == "طلای 24 عیار"
-                        else 18
-                        if "18 عیار" in label
-                        else None
+                        else 18 if "18 عیار" in label else None
                     )
                     fineness = (
                         740 if "/ 740" in label else 750 if "/ 750" in label else None

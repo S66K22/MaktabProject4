@@ -10,7 +10,8 @@ import pytest
 import requests
 
 from project_4.tools import rate_extractor as extractor
-from project_4.tools.abstract_base_parser_class import FIXTURE_NAMES, TABLES_BY_URL
+from project_4.tools.abstract_base_parser_class import (FIXTURE_NAMES,
+                                                        TABLES_BY_URL)
 from project_4.tools.rate_extractor import TGJUHtmlParser, normalize
 
 GOLD = "https://www.tgju.org/gold-chart"

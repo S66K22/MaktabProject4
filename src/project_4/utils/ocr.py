@@ -5,6 +5,7 @@ import mimetypes
 import os
 import time
 from pathlib import Path
+
 from dotenv import load_dotenv
 from google import genai
 
@@ -89,11 +90,14 @@ def extract_persian_from_image(client: genai.Client, image_path: Path) -> dict:
         except Exception as err:
             err_msg = str(err)
             is_retryable = any(
-                code in err_msg for code in ("429", "RESOURCE_EXHAUSTED", "500", "503", "UNAVAILABLE")
+                code in err_msg
+                for code in ("429", "RESOURCE_EXHAUSTED", "500", "503", "UNAVAILABLE")
             )
             if is_retryable and attempt < MAX_RETRIES:
-                wait_sec = 2 ** attempt
-                print(f"  Temporary error ({attempt}/{MAX_RETRIES}), retrying in {wait_sec}s...")
+                wait_sec = 2**attempt
+                print(
+                    f"  Temporary error ({attempt}/{MAX_RETRIES}), retrying in {wait_sec}s..."
+                )
                 time.sleep(wait_sec)
             else:
                 raise
@@ -136,7 +140,8 @@ def main() -> None:
 
     for folder in subdirs:
         images = sorted(
-            p for p in folder.iterdir()
+            p
+            for p in folder.iterdir()
             if p.is_file() and p.suffix.lower() in IMAGE_EXTENSIONS
         )
 
@@ -176,7 +181,9 @@ def main() -> None:
                 print(f"[FAIL] {image_path}: {err}")
                 failed.append((str(image_path), str(err)))
 
-    print(f"\nFinished. Processed: {processed}, Skipped: {skipped}, Failed: {len(failed)}")
+    print(
+        f"\nFinished. Processed: {processed}, Skipped: {skipped}, Failed: {len(failed)}"
+    )
     if failed:
         print("Failed files:")
         for path, msg in failed:

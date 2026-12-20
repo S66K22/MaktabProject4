@@ -20,7 +20,6 @@ from bs4 import BeautifulSoup, Tag
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
-
 START_URL = "https://www.estjt.ir/category/notices-and-circulars/"
 POST_PATH = re.compile(r"^/\d{4}/\d{2}/\d{2}/")
 IMAGE_PATH = re.compile(r"\.(?:jpe?g|png|webp|tiff?|bmp)(?:$|\?)", re.I)
@@ -30,7 +29,9 @@ LOG = logging.getLogger("estjt")
 def write_json(path, data):
     """Replace JSON atomically so an interrupted run leaves the previous file."""
     temporary = path.with_suffix(path.suffix + ".tmp")
-    temporary.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+    temporary.write_text(
+        json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
     temporary.replace(path)
 
 
@@ -42,8 +43,13 @@ class Downloader:
         self.last_request = 0.0
         self.session = requests.Session()
         self.session.headers.update({"User-Agent": "ESTJTNoticeDownloader/1.0"})
-        retry = Retry(total=3, backoff_factor=1, status_forcelist=[429, 500, 502, 503, 504],
-                      allowed_methods=["GET"], respect_retry_after_header=True)
+        retry = Retry(
+            total=3,
+            backoff_factor=1,
+            status_forcelist=[429, 500, 502, 503, 504],
+            allowed_methods=["GET"],
+            respect_retry_after_header=True,
+        )
         self.session.mount("https://", HTTPAdapter(max_retries=retry))
 
     def get(self, url, **kwargs):
@@ -65,21 +71,36 @@ class Downloader:
 
     def category_links(self, soup, page_url):
         # Restrict traversal to the category list, excluding sidebar/latest news.
-        heading = next((h for h in soup.find_all(re.compile(r"^h[1-6]$"))
-                        if "دسته:" in h.get_text(" ", strip=True)
-                        and "اطلاعیه" in h.get_text(" ", strip=True)), None)
+        heading = next(
+            (
+                h
+                for h in soup.find_all(re.compile(r"^h[1-6]$"))
+                if "دسته:" in h.get_text(" ", strip=True)
+                and "اطلاعیه" in h.get_text(" ", strip=True)
+            ),
+            None,
+        )
         if heading is None:
-            raise ValueError(f"Category heading not found: {page_url}; inspect the HTML before continuing")
+            raise ValueError(
+                f"Category heading not found: {page_url}; inspect the HTML before continuing"
+            )
         links = []
         for node in heading.next_elements:
             if not isinstance(node, Tag):
                 continue
-            if node.name in {"h2", "h3", "h4"} and node.get_text(strip=True) in {"یادداشت ها", "آخرین مطالب"}:
+            if node.name in {"h2", "h3", "h4"} and node.get_text(strip=True) in {
+                "یادداشت ها",
+                "آخرین مطالب",
+            }:
                 break
             if node.name != "a" or not node.get("href"):
                 continue
             url = urljoin(page_url, node["href"]).split("#")[0]
-            if self.same_site(url) and POST_PATH.match(urlsplit(url).path) and url not in links:
+            if (
+                self.same_site(url)
+                and POST_PATH.match(urlsplit(url).path)
+                and url not in links
+            ):
                 links.append(url)
         if not links:
             raise ValueError(f"No notice links found on {page_url}")
@@ -104,9 +125,9 @@ class Downloader:
         for node in heading.next_elements:
             if not isinstance(node, Tag):
                 continue
-            if re.fullmatch(r"h[1-6]", node.name or "") and node.get_text(strip=True) in {
-                "ثبت دیدگاه", "یادداشت ها", "آخرین مطالب"
-            }:
+            if re.fullmatch(r"h[1-6]", node.name or "") and node.get_text(
+                strip=True
+            ) in {"ثبت دیدگاه", "یادداشت ها", "آخرین مطالب"}:
                 break
             if node.name in {"p", "time", "span", "div"}:
                 # Leaf text avoids repeatedly collecting whole wrapper elements.
@@ -116,11 +137,18 @@ class Downloader:
                 url = self.image_url(node, source_url)
                 if url and url not in images:
                     images.append(url)
-        stamp = soup.select_one("time[datetime], meta[property='article:published_time']")
-        published_at = (stamp.get("datetime") or stamp.get("content")) if stamp else None
+        stamp = soup.select_one(
+            "time[datetime], meta[property='article:published_time']"
+        )
+        published_at = (
+            (stamp.get("datetime") or stamp.get("content")) if stamp else None
+        )
         joined = " ".join(text_parts)
         # Keep the original Persian date when no machine-readable timestamp exists.
-        match = re.search(r"[0-9۰-۹]{1,2}\s+[آ-ی]+\s+[0-9۰-۹]{4}\s*[-–]\s*[0-9۰-۹]{1,2}:[0-9۰-۹]{2}", joined)
+        match = re.search(
+            r"[0-9۰-۹]{1,2}\s+[آ-ی]+\s+[0-9۰-۹]{4}\s*[-–]\s*[0-9۰-۹]{1,2}:[0-9۰-۹]{2}",
+            joined,
+        )
         published_at_raw = match.group(0) if match else None
         if not images:
             raise ValueError(f"No document images found: {source_url}")
@@ -138,7 +166,12 @@ class Downloader:
             for item in image.get(attr, "").split(","):
                 pieces = item.strip().split()
                 if pieces:
-                    size = float(pieces[1][:-1]) if len(pieces) > 1 and re.fullmatch(r"\d+(?:\.\d+)?[wx]", pieces[1]) else 0
+                    size = (
+                        float(pieces[1][:-1])
+                        if len(pieces) > 1
+                        and re.fullmatch(r"\d+(?:\.\d+)?[wx]", pieces[1])
+                        else 0
+                    )
                     candidates.append((size, pieces[0]))
         if candidates:
             return urljoin(source_url, max(candidates, key=lambda x: x[0])[1])
@@ -158,7 +191,11 @@ class Downloader:
             partial = target.with_suffix(target.suffix + ".part")
             try:
                 with self.get(url, stream=True) as response:
-                    if not response.headers.get("Content-Type", "").lower().startswith("image/"):
+                    if (
+                        not response.headers.get("Content-Type", "")
+                        .lower()
+                        .startswith("image/")
+                    ):
                         raise ValueError(f"Expected image content: {url}")
                     with partial.open("wb") as handle:
                         for chunk in response.iter_content(64 * 1024):
@@ -182,7 +219,11 @@ class Downloader:
                 seen_pages.add(page_url)
                 LOG.info("Category: %s", page_url)
                 soup = self.soup(page_url)
-                queue.extend(p for p in self.category_pages(soup, page_url) if p not in seen_pages)
+                queue.extend(
+                    p
+                    for p in self.category_pages(soup, page_url)
+                    if p not in seen_pages
+                )
                 for source_url in self.category_links(soup, page_url):
                     if source_url in seen_notices:
                         continue
@@ -191,24 +232,30 @@ class Downloader:
                     seen_notices.add(source_url)
                     count += 1
                     try:
-                        title, published, raw, images = self.parse_notice(self.soup(source_url), source_url)
+                        title, published, raw, images = self.parse_notice(
+                            self.soup(source_url), source_url
+                        )
                         notice_id = hashlib.sha256(source_url.encode()).hexdigest()[:16]
                         folder = self.output / notice_id
                         folder.mkdir(exist_ok=True)
                         records = []
                         for index, image_url in enumerate(images, start=1):
                             local_path = self.download_image(image_url, folder, index)
-                            records.append({
-                                "document_id": notice_id,
-                                "source_url": source_url,
-                                "title": title,
-                                "published_at": published or raw,
-                                "published_at_raw": raw,
-                                "image_url": image_url,
-                                "local_path": local_path,
-                                "page_index": index,
-                                "downloaded_at": datetime.now(timezone.utc).isoformat(),
-                            })
+                            records.append(
+                                {
+                                    "document_id": notice_id,
+                                    "source_url": source_url,
+                                    "title": title,
+                                    "published_at": published or raw,
+                                    "published_at_raw": raw,
+                                    "image_url": image_url,
+                                    "local_path": local_path,
+                                    "page_index": index,
+                                    "downloaded_at": datetime.now(
+                                        timezone.utc
+                                    ).isoformat(),
+                                }
+                            )
                             # Save progress after each successful image.
                             write_json(folder / "metadata.json", records)
                         LOG.info("Saved %s image(s): %s", len(records), title)
@@ -223,7 +270,11 @@ class Downloader:
             write_json(self.output / "manifest.json", records)
             write_json(self.output / "errors.json", errors)
             self.session.close()
-            LOG.info("Manifest contains %s image records; %s notice failures this run", len(records), len(errors))
+            LOG.info(
+                "Manifest contains %s image records; %s notice failures this run",
+                len(records),
+                len(errors),
+            )
 
 
 if __name__ == "__main__":
