@@ -32,7 +32,7 @@ class TestLoadNoticeDocuments(unittest.TestCase):
     ) -> tuple[Path, list[dict]]:
         """Create OCR files and matching metadata for a notice."""
         notice_dir = self.root_dir / folder
-        notice_dir.mkdir()
+        notice_dir.mkdir(parents=True, exist_ok=True)
 
         records = []
 
