@@ -52,5 +52,5 @@ def reciprocal_rank_at_k(rank: int | None, k: int) -> float:
         raise ValueError("int rank must be positive")
     if rank is None or rank > k:
         return 0.0
-    return 1. / k
+    return 1. / rank
     
