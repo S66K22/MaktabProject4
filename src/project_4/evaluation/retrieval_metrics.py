@@ -36,3 +36,8 @@ def evidence_coverage_at_k(ranks: list[int | None], k: int) -> float:
 
     accepted_ranks = [rank for rank in ranks if rank is not None and rank <= k]
     return len(accepted_ranks) / len(ranks)
+
+def complete_evidence_at_k(ranks: list[int | None], k: int) -> bool:
+    
+    return evidence_coverage_at_k(ranks, k) == 1
+    
