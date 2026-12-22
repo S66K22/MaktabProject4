@@ -38,6 +38,19 @@ def evidence_coverage_at_k(ranks: list[int | None], k: int) -> float:
     return len(accepted_ranks) / len(ranks)
 
 def complete_evidence_at_k(ranks: list[int | None], k: int) -> bool:
-    
+
     return evidence_coverage_at_k(ranks, k) == 1
+
+def reciprocal_rank_at_k(rank: int | None, k: int) -> float:
+    if rank is not None and (not isinstance(rank, int) or isinstance(rank, bool)):
+        raise TypeError("rank must be int or None")
+    if not isinstance(k, int) or isinstance(k, bool):
+        raise TypeError("k must be int")
+    if k < 1:
+        raise ValueError("k must be positive")
+    if isinstance(rank, int) and rank < 1:
+        raise ValueError("int rank must be positive")
+    if rank is None or rank > k:
+        return 0.0
+    return 1. / k
     
