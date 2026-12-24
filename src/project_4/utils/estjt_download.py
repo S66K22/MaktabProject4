@@ -11,7 +11,7 @@ import json
 import logging
 import re
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
 
@@ -22,7 +22,7 @@ from urllib3.util.retry import Retry
 
 START_URL = "https://www.estjt.ir/category/notices-and-circulars/"
 POST_PATH = re.compile(r"^/\d{4}/\d{2}/\d{2}/")
-IMAGE_PATH = re.compile(r"\.(?:jpe?g|png|webp|tiff?|bmp)(?:$|\?)", re.I)
+IMAGE_PATH = re.compile(r"\.(?:jpe?g|png|webp|tiff?|bmp)(?:$|\?)", re.IGNORECASE)
 LOG = logging.getLogger("estjt")
 
 
@@ -35,17 +35,25 @@ def write_json(path, data):
     temporary.replace(path)
 
 
+class PacedRetry(Retry):
+    def sleep(self, response=None):
+        super().sleep(response)
+        time.sleep(self.backoff_factor)
+
+
 class Downloader:
     def __init__(self, output, delay=1.0):
         self.output = Path(output).resolve()
         self.output.mkdir(parents=True, exist_ok=True)
+        if delay < 0:
+            raise ValueError("delay must be nonnegative")
         self.delay = delay
         self.last_request = 0.0
         self.session = requests.Session()
         self.session.headers.update({"User-Agent": "ESTJTNoticeDownloader/1.0"})
-        retry = Retry(
+        retry = PacedRetry(
             total=3,
-            backoff_factor=1,
+            backoff_factor=max(delay, 1.0),
             status_forcelist=[429, 500, 502, 503, 504],
             allowed_methods=["GET"],
             respect_retry_after_header=True,
@@ -53,21 +61,49 @@ class Downloader:
         self.session.mount("https://", HTTPAdapter(max_retries=retry))
 
     def get(self, url, **kwargs):
+        if not self.same_site(url):
+            raise ValueError(f"URL outside permitted HTTPS site: {url}")
         remaining = self.delay - (time.monotonic() - self.last_request)
         if remaining > 0:
             time.sleep(remaining)
         self.last_request = time.monotonic()
-        response = self.session.get(url, timeout=(10, 60), **kwargs)
+        response = self.session.get(
+            url, timeout=(10, 60), allow_redirects=False, **kwargs
+        )
+        if 300 <= response.status_code < 400:
+            response.close()
+            raise ValueError(f"Redirect requires explicit URL review: {url}")
         response.raise_for_status()
         return response
 
     def soup(self, url):
         with self.get(url) as response:
-            return BeautifulSoup(response.content, "html.parser")
+            content = response.content
+            folder = self.output / "_pages"
+            folder.mkdir(exist_ok=True)
+            key = hashlib.sha256(url.encode()).hexdigest()
+            (folder / f"{key}.html").write_bytes(content)
+            write_json(
+                folder / f"{key}.json",
+                {
+                    "source_url": url,
+                    "retrieved_at": datetime.now(UTC).isoformat(),
+                    "content_sha256": hashlib.sha256(content).hexdigest(),
+                    "content_type": response.headers.get("Content-Type"),
+                },
+            )
+            return BeautifulSoup(content, "html.parser")
 
     @staticmethod
     def same_site(url):
-        return urlsplit(url).hostname in {"estjt.ir", "www.estjt.ir"}
+        parsed = urlsplit(url)
+        return (
+            parsed.scheme == "https"
+            and parsed.hostname in {"estjt.ir", "www.estjt.ir"}
+            and parsed.port in (None, 443)
+            and not parsed.username
+            and not parsed.password
+        )
 
     def category_links(self, soup, page_url):
         # Restrict traversal to the category list, excluding sidebar/latest news.
@@ -121,21 +157,30 @@ class Downloader:
         if heading is None:
             raise ValueError(f"Notice title not found: {source_url}")
         # On this site the article follows H1 and precedes comments/sidebar.
+        article = soup.select_one(".entry-content, .post-content, .article-content")
+        if article is None:
+            article = heading.find_parent("article")
+        if article is None:
+            raise ValueError(f"Cannot identify notice article: {source_url}")
+        for unwanted in article.select(
+            "aside, nav, footer, .related-posts, .comments-area"
+        ):
+            unwanted.decompose()
         images, text_parts = [], []
-        for node in heading.next_elements:
+        for node in article.descendants:
             if not isinstance(node, Tag):
                 continue
             if re.fullmatch(r"h[1-6]", node.name or "") and node.get_text(
                 strip=True
             ) in {"ثبت دیدگاه", "یادداشت ها", "آخرین مطالب"}:
                 break
-            if node.name in {"p", "time", "span", "div"}:
-                # Leaf text avoids repeatedly collecting whole wrapper elements.
-                if not node.find(["p", "span", "div", "time"]):
-                    text_parts.append(node.get_text(" ", strip=True))
+            if node.name in {"p", "time", "span", "div"} and not node.find(
+                ["p", "span", "div", "time"]
+            ):
+                text_parts.append(node.get_text(" ", strip=True))
             if node.name == "img":
                 url = self.image_url(node, source_url)
-                if url and url not in images:
+                if url and self.same_site(url) and url not in images:
                     images.append(url)
         stamp = soup.select_one(
             "time[datetime], meta[property='article:published_time']"
@@ -187,6 +232,7 @@ class Downloader:
         if suffix not in {".jpg", ".jpeg", ".png", ".webp", ".tif", ".tiff", ".bmp"}:
             suffix = ".img"
         target = folder / f"{index:03d}_{digest}{suffix}"
+        downloaded = False
         if not target.exists() or target.stat().st_size == 0:
             partial = target.with_suffix(target.suffix + ".part")
             try:
@@ -197,22 +243,32 @@ class Downloader:
                         .startswith("image/")
                     ):
                         raise ValueError(f"Expected image content: {url}")
+                    size = 0
                     with partial.open("wb") as handle:
                         for chunk in response.iter_content(64 * 1024):
                             if chunk:
+                                size += len(chunk)
+                                if size > 25 * 1024 * 1024:
+                                    raise ValueError("Image exceeds 25 MiB limit")
                                 handle.write(chunk)
                 if partial.stat().st_size == 0:
                     raise ValueError(f"Empty image: {url}")
                 partial.replace(target)
+                downloaded = True
             finally:
                 partial.unlink(missing_ok=True)
+        self._image_downloaded_at = (
+            datetime.now(UTC).isoformat() if downloaded else None
+        )
         return target.relative_to(self.output).as_posix()
 
-    def run(self, start_url=START_URL, max_notices=None):
+    def run(self, start_url=START_URL, max_notices=100, max_pages=10):
+        if max_notices is None or max_notices < 1 or max_pages < 1:
+            raise ValueError("Positive max_notices and max_pages are required")
         queue, seen_pages, seen_notices = [start_url], set(), set()
         errors, count = [], 0
         try:
-            while queue:
+            while queue and len(seen_pages) < max_pages:
                 page_url = queue.pop(0)
                 if page_url in seen_pages:
                     continue
@@ -238,52 +294,90 @@ class Downloader:
                         notice_id = hashlib.sha256(source_url.encode()).hexdigest()[:16]
                         folder = self.output / notice_id
                         folder.mkdir(exist_ok=True)
+                        metadata_path = folder / "metadata.json"
+                        old = (
+                            json.loads(metadata_path.read_text(encoding="utf-8"))
+                            if metadata_path.exists()
+                            else []
+                        )
+                        if not isinstance(old, list):
+                            raise TypeError("Notice metadata must be a list")
+                        if any(
+                            not isinstance(r, dict) or "image_url" not in r for r in old
+                        ):
+                            raise ValueError("Invalid notice metadata record")
+                        previous = {r["image_url"]: r for r in old}
                         records = []
                         for index, image_url in enumerate(images, start=1):
                             local_path = self.download_image(image_url, folder, index)
+                            content = (self.output / local_path).read_bytes()
+                            content_hash = hashlib.sha256(content).hexdigest()
+                            prior = previous.get(image_url, {})
+                            if (
+                                prior.get("content_sha256")
+                                and prior["content_sha256"] != content_hash
+                            ):
+                                raise ValueError(
+                                    f"Cached image hash mismatch: {image_url}"
+                                )
                             records.append(
                                 {
                                     "document_id": notice_id,
                                     "source_url": source_url,
                                     "title": title,
-                                    "published_at": published or raw,
+                                    "published_at": published,
                                     "published_at_raw": raw,
                                     "image_url": image_url,
                                     "local_path": local_path,
                                     "page_index": index,
-                                    "downloaded_at": datetime.now(
-                                        timezone.utc
-                                    ).isoformat(),
+                                    "downloaded_at": self._image_downloaded_at
+                                    or prior.get("downloaded_at"),
+                                    "content_sha256": content_hash,
                                 }
                             )
                             # Save progress after each successful image.
-                            write_json(folder / "metadata.json", records)
+                            if not old:
+                                write_json(metadata_path, records)
+                        write_json(metadata_path, records)
                         LOG.info("Saved %s image(s): %s", len(records), title)
-                    except (requests.RequestException, ValueError, OSError) as exc:
+                    except (
+                        requests.RequestException,
+                        ValueError,
+                        TypeError,
+                        OSError,
+                    ) as exc:
                         LOG.error("Failed %s: %s", source_url, exc)
                         errors.append({"source_url": source_url, "error": str(exc)})
         finally:
             # Rebuild from per-notice files, preserving earlier runs and partial successes.
-            records = []
-            for metadata in sorted(self.output.glob("*/metadata.json")):
-                records.extend(json.loads(metadata.read_text(encoding="utf-8")))
-            write_json(self.output / "manifest.json", records)
-            write_json(self.output / "errors.json", errors)
-            self.session.close()
-            LOG.info(
-                "Manifest contains %s image records; %s notice failures this run",
-                len(records),
-                len(errors),
-            )
+            try:
+                records = []
+                for metadata in sorted(self.output.glob("*/metadata.json")):
+                    try:
+                        data = json.loads(metadata.read_text(encoding="utf-8"))
+                        if not isinstance(data, list) or any(
+                            not isinstance(r, dict) for r in data
+                        ):
+                            raise ValueError("Invalid metadata records")
+                        records.extend(data)
+                    except (ValueError, OSError) as exc:
+                        errors.append({"source_url": str(metadata), "error": str(exc)})
+                write_json(self.output / "manifest.json", records)
+                write_json(self.output / "errors.json", errors)
+            finally:
+                self.session.close()
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=Path("estjt_notices"))
-    parser.add_argument("--max-notices", type=int, default=None)
+    parser.add_argument("--max-notices", type=int, default=100)
+    parser.add_argument("--max-pages", type=int, default=10)
     parser.add_argument("--delay", type=float, default=1.0)
     args = parser.parse_args()
     if args.delay < 0 or (args.max_notices is not None and args.max_notices < 1):
         parser.error("--delay must be nonnegative and --max-notices must be positive")
     logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
-    Downloader(args.output, args.delay).run(max_notices=args.max_notices)
+    Downloader(args.output, args.delay).run(
+        max_notices=args.max_notices, max_pages=args.max_pages
+    )
