@@ -3,11 +3,8 @@ from unittest.mock import Mock
 import pytest
 from pydantic import ValidationError
 
-from project_4.tools.gmail_draft import (
-    GmailDraftHost,
-    GmailDraftReceipt,
-    GmailDraftRequest,
-)
+from project_4.tools.gmail_draft import (GmailDraftHost, GmailDraftReceipt,
+                                         GmailDraftRequest)
 
 
 def request():

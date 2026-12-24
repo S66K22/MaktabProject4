@@ -4,7 +4,8 @@ import pytest
 import requests
 from pydantic import ValidationError
 
-from project_4.tools.divar_mcp import DivarMCPClient, DivarMCPError, DivarSearchRequest
+from project_4.tools.divar_mcp import (DivarMCPClient, DivarMCPError,
+                                       DivarSearchRequest)
 
 
 def reply(result, request_id=4, sse=False):
