@@ -23,3 +23,13 @@ langchain-qdrant
 qdrant-client
 # openai 
 langchain-openai
+
+mcp==1.30.0
+
+# Google Authentication and OAuth 2.0
+google-auth
+google-auth-oauthlib
+google-auth-httplib2
+
+# Gmail API
+google-api-python-client

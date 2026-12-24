@@ -19,3 +19,5 @@ uv.lock
 
 src/data
 outputs
+# Local OAuth credentials and refresh tokens
+.secrets/
