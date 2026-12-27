@@ -1,0 +1,13 @@
+router,expected,rag,quote,calculate,divar,clarify,out_of_scope,invalid
+rules,rag,19,0,0,0,0,1,0
+rules,quote,0,3,0,0,0,0,0
+rules,calculate,0,0,2,0,0,0,0
+rules,divar,0,0,0,2,0,0,0
+rules,clarify,0,0,0,0,5,0,0
+rules,out_of_scope,0,0,0,0,0,5,0
+qwen,rag,12,0,0,0,4,4,0
+qwen,quote,0,3,0,0,0,0,0
+qwen,calculate,0,0,2,0,0,0,0
+qwen,divar,0,0,0,2,0,0,0
+qwen,clarify,0,1,0,1,3,0,0
+qwen,out_of_scope,0,0,0,0,0,5,0

@@ -1,5 +1,42 @@
 # Model research and selection plan
 
+## Phase 1 router update · 27 December 2026
+
+The [first comparison](../reports/phase-1.md) uses 37 Persian requests. We test
+one decision per request. A model only chooses which step to take next.
+
+| Candidate | Why try it? | What we measured here |
+| --- | --- | --- |
+| Rules v1 | Each decision has a short reason a learner can trace in Python. | 36/37 correct. We saw these cases while writing the rules. |
+| Qwen3-30B-A3B-Instruct-2507 | A multilingual model that can follow a short instruction and output a label. | 27/37 correct. It missed eight document questions and two requests that needed clarification. |
+| Jev 1.16.0 | The task has six choices. Jev lets us supply them directly. | Pending live test through OpenRouter. The client has only been checked with sample responses. |
+
+### Why test Jev?
+
+[TypeSafe's model specifications](https://docs.typesafe.ai/models) list the
+fixed version `jev-1.16.0`. A [Choice question](https://docs.typesafe.ai/primitives/choice)
+returns one of the supplied labels. This makes its output easy to check.
+Choosing a valid label can still be a mistake.
+
+In an [independent study of Jev 1.13.0](https://arxiv.org/html/2609.37647v2),
+the model correctly classified 89.5% of CLINC150 requests and 79.7% of Banking77
+requests. Both tests ask what a user wants. They use different labels and an
+older version of Jev. Neither score measures Persian routing for this project.
+We will compare the fixed 1.16.0 version on the same questions as Qwen and rules.
+Both clients now read costs from OpenRouter. The saved Qwen scores predate the change to structured output.
+
+### Why test Qwen?
+
+The [Qwen model card](https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507)
+reports 84.7 on IFEval, a test of following instructions. Our task requires
+one exact label. The [OpenRouter listing](https://openrouter.ai/qwen/qwen3-30b-a3b-instruct-2507)
+offers a hosted multilingual model, so this test required no local model download.
+The [8B listing](https://openrouter.ai/qwen/qwen3-8b) showed no available provider
+when checked. The 8B candidate below remains a separate proposal for later phases.
+The CSV records the cost from [OpenRouter usage](https://openrouter.ai/docs/cookbook/administration/usage-accounting).
+
+## Phase 0 research · 24 December 2026
+
 Public primary sources were checked on 2026-12-24. Detailed records, limitations,
 versions, reproduction setup and measured vs planned results are in
 reports/model-benchmark-evidence.csv, using the required instructor CSV header.
