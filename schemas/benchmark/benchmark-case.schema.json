@@ -1,0 +1,110 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "case_id": {
+      "minLength": 1,
+      "title": "Case Id",
+      "type": "string"
+    },
+    "benchmark_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Benchmark Version",
+      "type": "string"
+    },
+    "split": {
+      "const": "development",
+      "default": "development",
+      "title": "Split",
+      "type": "string"
+    },
+    "origin": {
+      "enum": [
+        "existing_retrieval",
+        "project_authored"
+      ],
+      "title": "Origin",
+      "type": "string"
+    },
+    "family_id": {
+      "minLength": 1,
+      "title": "Family Id",
+      "type": "string"
+    },
+    "query": {
+      "minLength": 1,
+      "title": "Query",
+      "type": "string"
+    },
+    "route": {
+      "enum": [
+        "rag",
+        "quote",
+        "calculate",
+        "divar",
+        "clarify",
+        "out_of_scope",
+        "email_draft"
+      ],
+      "title": "Route",
+      "type": "string"
+    },
+    "answerability": {
+      "enum": [
+        "supported",
+        "unsupported",
+        "needs_clarification",
+        "tool_required",
+        "confirmation_required"
+      ],
+      "title": "Answerability",
+      "type": "string"
+    },
+    "context": {
+      "additionalProperties": true,
+      "title": "Context",
+      "type": "object"
+    },
+    "expected": {
+      "additionalProperties": true,
+      "title": "Expected",
+      "type": "object"
+    },
+    "retrieval_query_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Retrieval Query Id"
+    },
+    "retrieval_gold": {
+      "anyOf": [
+        {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Retrieval Gold"
+    }
+  },
+  "required": [
+    "case_id",
+    "origin",
+    "family_id",
+    "query",
+    "route",
+    "answerability",
+    "expected"
+  ],
+  "title": "BenchmarkCase",
+  "type": "object"
+}
