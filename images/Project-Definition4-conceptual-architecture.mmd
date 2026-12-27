@@ -1,0 +1,15 @@
+flowchart TD
+    User["Persian request"] --> Host["Host: validation and routing"]
+    Host --> RAG["Knowledge retrieval"]
+    Host --> Quote["Quote tool"]
+    Host --> Calc["Deterministic calculator"]
+    Host --> Divar["Divar MCP"]
+    Host --> Draft["Draft preview and confirmation"]
+    RAG --> KB["Approved corpus and Qdrant"]
+    Quote --> Rates["TGJU or Estjt; timestamped fixtures"]
+    Draft --> Gmail["Local Gmail MCP"]
+    RAG --> Output["Grounded Persian response"]
+    Quote --> Output
+    Calc --> Output
+    Divar --> Output
+    Gmail --> Output
