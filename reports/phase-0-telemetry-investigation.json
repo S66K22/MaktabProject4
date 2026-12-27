@@ -1,0 +1,19 @@
+{
+  "scope": "Offline investigation only; no external request retried",
+  "findings": [
+    "Capture code requests TGJU profile URLs only, with redirects disabled.",
+    "No dc.services.visualstudio.com references found in project Python source or installed requests Python source.",
+    "requests.Session.request resolves to installed requests/sessions.py.",
+    "No telemetry-related environment variable names were present.",
+    "No sitecustomize/usercustomize or checked telemetry SDKs were installed.",
+    "Inspected .pth files contained no telemetry references."
+  ],
+  "conclusion": "Origin and payload remain unverified. Checks do not prove the telemetry originated outside the runtime or that it is safe.",
+  "remaining": [
+    "gold_17_coin",
+    "gold_melted_wholesale",
+    "gold_world_futures",
+    "price_sar"
+  ],
+  "next": "Do not retry or bypass the rejected request. Need platform-side request attribution/payload evidence before resuming the interrupted external operation."
+}
