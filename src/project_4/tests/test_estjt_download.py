@@ -72,3 +72,16 @@ def test_corrupt_manifest_input_does_not_prevent_cleanup(tmp_path):
     d.session.close.assert_called_once()
     assert json.loads((tmp_path / "manifest.json").read_text()) == []
     assert len(json.loads((tmp_path / "errors.json").read_text())) == 1
+
+
+def test_estjt_theme_container_and_header_date(tmp_path):
+    d = Downloader(tmp_path)
+    try:
+        html = '<div class="content tbox"><header><h1>Notice</h1><div class="date">15 MONTH 1404 - 11:10</div></header><div class="text"><img src="/notice.jpg"></div></div><aside><img src="/sidebar.jpg"></aside>'
+        title, _, _, images = d.parse_notice(
+            BeautifulSoup(html, "html.parser"), "https://www.estjt.ir/2026/01/05/test/"
+        )
+        assert title == "Notice"
+        assert images == ["https://www.estjt.ir/notice.jpg"]
+    finally:
+        d.session.close()

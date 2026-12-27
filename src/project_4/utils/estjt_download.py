@@ -161,6 +161,10 @@ class Downloader:
         if article is None:
             article = heading.find_parent("article")
         if article is None:
+            wrapper = heading.find_parent("div", class_="content")
+            if wrapper is not None and "tbox" in wrapper.get("class", []):
+                article = wrapper.find("div", class_="text", recursive=False)
+        if article is None:
             raise ValueError(f"Cannot identify notice article: {source_url}")
         for unwanted in article.select(
             "aside, nav, footer, .related-posts, .comments-area"
@@ -188,7 +192,10 @@ class Downloader:
         published_at = (
             (stamp.get("datetime") or stamp.get("content")) if stamp else None
         )
-        joined = " ".join(text_parts)
+        header = heading.find_parent("header")
+        joined = " ".join(
+            text_parts + ([header.get_text(" ", strip=True)] if header else [])
+        )
         # Keep the original Persian date when no machine-readable timestamp exists.
         match = re.search(
             r"[0-9۰-۹]{1,2}\s+[آ-ی]+\s+[0-9۰-۹]{4}\s*[-–]\s*[0-9۰-۹]{1,2}:[0-9۰-۹]{2}",
