@@ -1,0 +1,5 @@
+artifact,kind,status,actual_sha256,detail
+D:\project-4\outputs\estjt-capture\68edade7472048da\001_c124c67580db.jpg,image,pass,4530683fa2722582788406ca54cd03830526c8033bd78295b31aa8f187a2eaa7,downloaded_at=2026-12-24T17:06:45.216810+00:00
+D:\project-4\outputs\estjt-capture\a77dd685003a330c\001_be4df9c2007e.jpg,image,pass,57437eb85b9d815781a9d206191af4e1ff7849c458f8dc9b15b43fe6d7af5e14,downloaded_at=2026-12-24T17:06:48.508844+00:00
+outputs\estjt-capture\_pages\68edade7472048da62ac9b8f40a691b52979bcaa4456e2037d8f5c61cd19ad34.html,notice_html,pass,581785951a75371394ff119083e153887260423e42ff6ad6e4426183010f5dbb,title_present=True; images=1; requires visual adjudication
+outputs\estjt-capture\_pages\a77dd685003a330c5e4a80eaa2adb397eee4ad96572d266b89e4e6a38e64fe47.html,notice_html,pass,95176077342a33e3a76c5d8a8507a6bfe44d17afbe30fd65b270afd094d97535,title_present=True; images=1; requires visual adjudication
