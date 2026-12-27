@@ -1,0 +1,13 @@
+{
+  "checked_at": "2026-12-24T16:58:49.262748+03:30",
+  "transport": "stdio",
+  "initialize": "passed",
+  "tools": [
+    "prepare_draft",
+    "create_confirmed_draft"
+  ],
+  "prepare_preview": "passed",
+  "google_oauth": "not_configured",
+  "draft_creation": "not_attempted",
+  "message": "Real local MCP subprocess tested. No Google API write, no draft created."
+}

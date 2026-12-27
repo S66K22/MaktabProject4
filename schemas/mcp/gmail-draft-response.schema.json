@@ -1,0 +1,36 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "draft_id": {
+      "minLength": 1,
+      "title": "Draft Id",
+      "type": "string"
+    },
+    "mode": {
+      "enum": [
+        "live",
+        "approved_test"
+      ],
+      "title": "Mode",
+      "type": "string"
+    },
+    "status": {
+      "const": "draft_created",
+      "default": "draft_created",
+      "title": "Status",
+      "type": "string"
+    },
+    "message": {
+      "const": "draft created, not sent",
+      "default": "draft created, not sent",
+      "title": "Message",
+      "type": "string"
+    }
+  },
+  "required": [
+    "draft_id",
+    "mode"
+  ],
+  "title": "GmailDraftReceipt",
+  "type": "object"
+}

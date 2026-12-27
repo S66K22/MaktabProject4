@@ -1,0 +1,30 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "recipient": {
+      "maxLength": 254,
+      "minLength": 3,
+      "title": "Recipient",
+      "type": "string"
+    },
+    "subject": {
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Subject",
+      "type": "string"
+    },
+    "body": {
+      "maxLength": 20000,
+      "minLength": 1,
+      "title": "Body",
+      "type": "string"
+    }
+  },
+  "required": [
+    "recipient",
+    "subject",
+    "body"
+  ],
+  "title": "GmailDraftRequest",
+  "type": "object"
+}

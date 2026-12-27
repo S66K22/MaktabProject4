@@ -1,0 +1,7 @@
+service,endpoint,checked_at,operation,status,detail
+Divar,https://divar-mcp.mmdju2.workers.dev/mcp,2026-12-23T13:32:28.584240+03:30,initialize; tools/list,passed,"Advertised tools: divar_suggest, search_ads, ad_details, get_ads_batch, compare_ads, find_best_value, market_price"
+Gmail,,,draft-only connectivity,pending,Approved MCP/test endpoint and permissions not supplied; no mail read or sent
+Divar,https://divar-mcp.mmdju2.workers.dev/mcp,2026-12-23T13:33:34.516179+03:30,divar_suggest; search_ads limit=1,failed,DivarMCPError: Unrecognized search schema; inspect live tool output
+Divar,https://divar-mcp.mmdju2.workers.dev/mcp,2026-12-23T13:34:40.334701+03:30,search_ads limit=1; actual items schema,passed,"Live search verified: status=success, listings=1; sanitized evidence in reports/phase-0-divar-search.json"
+Gmail ChatGPT connector,runtime connector; not a local project endpoint,2026-12-24T13:29:05.183855+03:30,permission metadata only,available_not_verified,"Gmail connector advertises create_draft; recorded Gmail scope gmail.modify is broader than draft-only. No mail read, draft created, or message sent. Local transport/authentication remain unconfigured."
+Gmail,local stdio MCP,2026-12-24T20:01:24.936338+03:30,confirmed drafts.create,passed,"Real draft created, not sent; receipt in reports/phase-0-gmail-live-draft.json; gmail.compose requested"

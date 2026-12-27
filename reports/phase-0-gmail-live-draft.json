@@ -1,0 +1,16 @@
+{
+  "checked_at": "2026-12-24T20:01:24.936338+03:30",
+  "transport": "local stdio MCP",
+  "operation": "confirmed draft creation",
+  "receipt": {
+    "draft_id": "r886946167072255153",
+    "mode": "live",
+    "status": "draft_created",
+    "message": "draft created, not sent"
+  },
+  "recipient": "student@example.com",
+  "subject": "Project 4 Gmail draft connectivity test",
+  "requested_scope": "https://www.googleapis.com/auth/gmail.compose",
+  "mail_read": false,
+  "mail_sent": false
+}

@@ -1,0 +1,9 @@
+{
+  "status": "not_created",
+  "preview": {
+    "recipient": "student@example.com",
+    "subject": "Project 4 Gmail draft connectivity test",
+    "body": "This is a Project 4 connectivity test. This message is a draft only and must not be sent."
+  },
+  "note": "Preview only. Requires user confirmation and a configured real provider before creation."
+}
