@@ -1,0 +1,725 @@
+{
+  "benchmark_id": "estjt-retrieval-v1",
+  "schema_version": "1.0",
+  "status": "text_verified_image_review_pending",
+  "corpus": {
+    "source_file": "Pasted text(20261220-185409).txt",
+    "image_documents": 33,
+    "notice_count": 31,
+    "chunks": 64
+  },
+  "evaluation": {
+    "retrieval_k": [
+      1,
+      3,
+      5
+    ],
+    "multi_evidence_k": 5,
+    "filter_keys": "Relative to Document.metadata; prefix with metadata. for the default LangChain Qdrant payload.",
+    "filter_logic": "All must conditions are AND; ranges apply to website publication timestamps, not internal document dates.",
+    "answerable_metrics": [
+      "evidence_hit_at_k",
+      "mrr_at_k",
+      "evidence_coverage_at_k"
+    ],
+    "unanswerable_metrics": [
+      "filter_violation_count",
+      "abstention_after_separately_calibrated_rejection"
+    ],
+    "rules": [
+      "An evidence group is satisfied by any listed matching chunk; an all query requires every evidence group.",
+      "For single-evidence queries, count any candidate containing the exact gold quote, not merely its document_id.",
+      "Do not include unanswerable entries in positive-query MRR or Hit@k denominators.",
+      "Without an abstention rule, returning chunks on an unanswerable query is not itself an error.",
+      "Reference answers describe these historical notices, not current legal advice.",
+      "This is a development benchmark; no held-out test performance claim. Additional semantically valid evidence may need adjudication."
+    ]
+  },
+  "queries": [
+    {
+      "query_id": "Q001",
+      "category": "direct",
+      "task": "question_retrieval",
+      "query": "طبق اطلاعیه ۴۶ برای تحویل گرفتن نمونه طلای آزمایش‌شده چه مدارکی باید همراه داشت؟",
+      "tags": [
+        "direct"
+      ],
+      "filters": null,
+      "answerable": true,
+      "evidence_requirement": "all",
+      "reference_answer": "قبض و کارت شناسایی معتبر.",
+      "evidence": [
+        {
+          "evidence_id": "E1",
+          "document_id": "21bb7f185dc9330a",
+          "quote": "با در دست داشتن قبض و کارت شناسایی معتبر",
+          "image_verified": false,
+          "text_verified": true,
+          "matching_chunks": [
+            {
+              "local_path": "21bb7f185dc9330a/001_d1b64416f8a4.jpg",
+              "page_index": 1,
+              "start_index": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "query_id": "Q002",
+      "category": "direct",
+      "task": "question_retrieval",
+      "query": "طبق اطلاعیه ۴۰، حداکثر سهم سیاه‌قلم از وزن کل مصنوع چقدر است؟",
+      "tags": [
+        "direct",
+        "numeric"
+      ],
+      "filters": null,
+      "answerable": true,
+      "evidence_requirement": "all",
+      "reference_answer": "حداکثر ۲ درصد وزن کل مصنوع.",
+      "evidence": [
+        {
+          "evidence_id": "E1",
+          "document_id": "5d3199982427ea3f",
+          "quote": "حداکثر مقدار سیاه قلم مصرفی بر روی مصنوعات بیشتر از ۲٪ وزن کل مصنوع نباشد",
+          "image_verified": false,
+          "text_verified": true,
+          "matching_chunks": [
+            {
+              "local_path": "5d3199982427ea3f/001_af1cb4fff8d7.jpg",
+              "page_index": 1,
+              "start_index": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "query_id": "Q003",
+      "category": "direct",
+      "task": "question_retrieval",
+      "query": "در اطلاعیه ۳۳، چه شکلی برای پلاک‌های تولیدی پارسیان ممنوع شده است؟",
+      "tags": [
+        "direct"
+      ],
+      "filters": null,
+      "answerable": true,
+      "evidence_requirement": "all",
+      "reference_answer": "شکل مدور؛ تولید به سایر اشکال هندسی توصیه شده است.",
+      "evidence": [
+        {
+          "evidence_id": "E1",
+          "document_id": "9e30cc25238ac289",
+          "quote": "پلاک های تولید شده به صورت مدور نباشد و به صورت سایر اشکال هندسی تولید شوند",
+          "image_verified": false,
+          "text_verified": true,
+          "matching_chunks": [
+            {
+              "local_path": "9e30cc25238ac289/001_3f2c063bbc6f.png",
+              "page_index": 1,
+              "start_index": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "query_id": "Q004",
+      "category": "direct",
+      "task": "question_retrieval",
+      "query": "طبق اطلاعیه ۵ سال ۱۴۰۳، تصویر کارت ملی خریدار حداقل چند سال باید بایگانی شود؟",
+      "tags": [
+        "direct",
+        "numeric"
+      ],
+      "filters": null,
+      "answerable": true,
+      "evidence_requirement": "all",
+      "reference_answer": "حداقل ۵ سال.",
+      "evidence": [
+        {
+          "evidence_id": "E1",
+          "document_id": "f363269fe76812c9",
+          "quote": "رویت اصل و بایگانی تصویر کارت ملی به مدت حداقل ۵ سال",
+          "image_verified": false,
+          "text_verified": true,
+          "matching_chunks": [
+            {
+              "local_path": "f363269fe76812c9/001_ff8d26675874.jpg",
+              "page_index": 1,
+              "start_index": 985
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "query_id": "Q005",
+      "category": "paraphrase",
+      "task": "question_retrieval",
+      "query": "برای پس گرفتن طلایی که قبلاً برای سنجش خلوص برداشته‌اند، چه چیزهایی با خودم به اتحادیه ببرم؟",
+      "tags": [
+        "paraphrase"
+      ],
+      "filters": null,
+      "answerable": true,
+      "evidence_requirement": "all",
+      "reference_answer": "قبض و کارت شناسایی معتبر.",
+      "evidence": [
+        {
+          "evidence_id": "E1",
+          "document_id": "21bb7f185dc9330a",
+          "quote": "با در دست داشتن قبض و کارت شناسایی معتبر",
+          "image_verified": false,
+          "text_verified": true,
+          "matching_chunks": [
+            {
+              "local_path": "21bb7f185dc9330a/001_d1b64416f8a4.jpg",
+              "page_index": 1,
+              "start_index": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "query_id": "Q006",
+      "category": "paraphrase",
+      "task": "question_retrieval",
+      "query": "برای مقاوم کردن ویترین مغازه در برابر تیراندازی، از چه نوع شرکتی باید شیشه تهیه کنم؟",
+      "tags": [
+        "paraphrase"
+      ],
+      "filters": null,
+      "answerable": true,
+      "evidence_requirement": "all",
+      "reference_answer": "شرکت دارای تأییدیه پلیس پیشگیری ناجا.",
+      "evidence": [
+        {
+          "evidence_id": "E1",
+          "document_id": "b9b67283da89c441",
+          "quote": "نسبت به تهیه شیشه های ضدگلوله برای واحد صنفی خود، از شرکت هایی که دارای تاییدیه پلیس پیشگیری ناجا می باشند",
+          "image_verified": false,
+          "text_verified": true,
+          "matching_chunks": [
+            {
+              "local_path": "b9b67283da89c441/001_1806f4f8f15e.jpg",
+              "page_index": 1,
+              "start_index": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "query_id": "Q007",
+      "category": "paraphrase",
+      "task": "question_retrieval",
+      "query": "اگر از یک آزمایشگاه دوباره نمونه با خلوص نادرست پیدا شود، چه اتفاقی برای اجازه فعالیتش می‌افتد؟",
+      "tags": [
+        "paraphrase"
+      ],
+      "filters": null,
+      "answerable": true,
+      "evidence_requirement": "all",
+      "reference_answer": "در صورت تکرار، مجوز عیارسنجی ابطال می‌شود.",
+      "evidence": [
+        {
+          "evidence_id": "E1",
+          "document_id": "df0a6b305baf366b",
+          "quote": "در صورت تکرار مجوز عیارسنجی ابطال می شود",
+          "image_verified": false,
+          "text_verified": true,
+          "matching_chunks": [
+            {
+              "local_path": "df0a6b305baf366b/001_e38a4503d16b.jpg",
+              "page_index": 1,
+              "start_index": 926
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "query_id": "Q008",
+      "category": "paraphrase",
+      "task": "question_retrieval",
+      "query": "طبق اطلاعیه ۱۱، اگر سازنده و عمده‌فروش نتوانند اختلاف تجاری‌شان را دوستانه حل کنند، به کجا مراجعه کنند؟",
+      "tags": [
+        "paraphrase"
+      ],
+      "filters": null,
+      "answerable": true,
+      "evidence_requirement": "all",
+      "reference_answer": "کمیسیون حل اختلاف اتحادیه.",
+      "evidence": [
+        {
+          "evidence_id": "E1",
+          "document_id": "a77dd685003a330c",
+          "quote": "در صورت بروز اختلاف با مراجعه به کمیسیون حل اختلاف اتحادیه حکمیت آن را فصل الخطاب توافقات تلقی نمایند",
+          "image_verified": false,
+          "text_verified": true,
+          "matching_chunks": [
+            {
+              "local_path": "a77dd685003a330c/001_be4df9c2007e.jpg",
+              "page_index": 1,
+              "start_index": 769
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "query_id": "Q009",
+      "category": "similar_text",
+      "task": "similar_text",
+      "query": "انتقال کارگاه ساخت زیورآلات از ساختمان مسکونی به ملک تجاری برای جلوگیری از مشکل تمدید شناسه تولید",
+      "tags": [
+        "semantic_similarity"
+      ],
+      "filters": null,
+      "answerable": true,
+      "evidence_requirement": "all",
+      "reference_answer": "متن مرتبط درباره تغییر محل فعالیت تولیدکنندگان از واحد مسکونی به تجاری.",
+      "evidence": [
+        {
+          "evidence_id": "E1",
+          "document_id": "6fa2974c42b013da",
+          "quote": "همه تولیدکنندگان فعال در واحدهای مسکونی طبق تعهد",
+          "image_verified": false,
+          "text_verified": true,
+          "matching_chunks": [
+            {
+              "local_path": "6fa2974c42b013da/001_cc7a48a3aeab.png",
+              "page_index": 1,
+              "start_index": 0
+            }
+          ]
+        },
+        {
+          "evidence_id": "E2",
+          "document_id": "6fa2974c42b013da",
+          "quote": "تمدید کدهای شناسایی تولیدکنندگان فعال در واحدهای\nغیرتجاری با مشکل جدی مواجه خواهند شد",
+          "image_verified": false,
+          "text_verified": true,
+          "matching_chunks": [
+            {
+              "local_path": "6fa2974c42b013da/001_cc7a48a3aeab.png",
+              "page_index": 1,
+              "start_index": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "query_id": "Q010",
+      "category": "similar_text",
+      "task": "similar_text",
+      "query": "درج نرخ طلا، بازه دستمزد ساخت، سود و مالیات روی تابلو قابل مشاهده مشتری",
+      "tags": [
+        "semantic_similarity"
+      ],
+      "filters": null,
+      "answerable": true,
+      "evidence_requirement": "all",
+      "reference_answer": "متن مرتبط درباره تابلو اعلان قیمت‌ها.",
+      "evidence": [
+        {
+          "evidence_id": "E1",
+          "document_id": "638bab351b4b03d0",
+          "quote": "نرخ طلا، حداقل و حداکثر اجرت، سود و درصد مالیات بر ارزش افزوده",
+          "image_verified": false,
+          "text_verified": true,
+          "matching_chunks": [
+            {
+              "local_path": "638bab351b4b03d0/001_8ff6f3f2f346.jpg",
+              "page_index": 1,
+              "start_index": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "query_id": "Q011",
+      "category": "similar_text",
+      "task": "similar_text",
+      "query": "ممنوعیت نگهداری و نمایش شمش وارداتی طلا یا نقره با وزن کمتر از هزار گرم",
+      "tags": [
+        "semantic_similarity",
+        "numeric"
+      ],
+      "filters": null,
+      "answerable": true,
+      "evidence_requirement": "all",
+      "reference_answer": "متن مرتبط درباره شمش خارجی زیر یک کیلوگرم.",
+      "evidence": [
+        {
+          "evidence_id": "E1",
+          "document_id": "d10cab96349bf16f",
+          "quote": "عرضه، نگهداری و خرید و فروش شمش های طلا و نقره خارجی زیر یک کیلوگرم",
+          "image_verified": false,
+          "text_verified": true,
+          "matching_chunks": [
+            {
+              "local_path": "d10cab96349bf16f/001_9aa8846ad593.jpg",
+              "page_index": 1,
+              "start_index": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "query_id": "Q012",
+      "category": "multi_evidence",
+      "task": "question_retrieval",
+      "query": "طبق اطلاعیه ۳۸، حداقل عیار مجاز طلای آبشده و عیار استاندارد مصنوعات طلا هر کدام چند است؟",
+      "tags": [
+        "multi_evidence",
+        "numeric"
+      ],
+      "filters": null,
+      "answerable": true,
+      "evidence_requirement": "all",
+      "reference_answer": "آبشده: حداقل ۷۳۵؛ مصنوعات: ۷۵۰.",
+      "evidence": [
+        {
+          "evidence_id": "E1",
+          "document_id": "2d3cfd651070a0fc",
+          "quote": "عیار آن جهت ثبت در سیستم گویا الزاماً ۷۳۵ به بالا باشد",
+          "image_verified": false,
+          "text_verified": true,
+          "matching_chunks": [
+            {
+              "local_path": "2d3cfd651070a0fc/001_af5cd410677b.jpg",
+              "page_index": 1,
+              "start_index": 0
+            }
+          ]
+        },
+        {
+          "evidence_id": "E2",
+          "document_id": "2d3cfd651070a0fc",
+          "quote": "عیار استاندارد مصنوعات طلا همچنان ۷۵۰ می باشد",
+          "image_verified": false,
+          "text_verified": true,
+          "matching_chunks": [
+            {
+              "local_path": "2d3cfd651070a0fc/001_af5cd410677b.jpg",
+              "page_index": 1,
+              "start_index": 966
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "query_id": "Q013",
+      "category": "multi_evidence",
+      "task": "question_retrieval",
+      "query": "طبق اطلاعیه ۴۹، کدام اجزای فروش مشمول مالیات ۹ درصد هستند و دریافت مالیات از اصل طلا چه پیامدی دارد؟",
+      "tags": [
+        "multi_evidence",
+        "numeric",
+        "historical_notice"
+      ],
+      "filters": null,
+      "answerable": true,
+      "evidence_requirement": "all",
+      "reference_answer": "اجرت ساخت، حق‌العمل و سود فروشنده؛ استرداد مالیات دریافتی و جریمه دو برابر آن.",
+      "evidence": [
+        {
+          "evidence_id": "E1",
+          "document_id": "f6465c833caf6782",
+          "quote": "صرفاً اجرت ساخت، حق العمل و سود فروشنده کالاهای موضوع این بند مشمول مالیات و عوارض با نرخ نه درصد (۹٪)",
+          "image_verified": false,
+          "text_verified": true,
+          "matching_chunks": [
+            {
+              "local_path": "f6465c833caf6782/001_65ce9b793f10.jpg",
+              "page_index": 1,
+              "start_index": 0
+            }
+          ]
+        },
+        {
+          "evidence_id": "E2",
+          "document_id": "f6465c833caf6782",
+          "quote": "مالیات و عوارض دریافتی را عودت نمایند بلکه مشمول جریمه‌ای معادل دو برابر مالیات و عوارض دریافتی نیز می‌گردند",
+          "image_verified": false,
+          "text_verified": true,
+          "matching_chunks": [
+            {
+              "local_path": "f6465c833caf6782/001_65ce9b793f10.jpg",
+              "page_index": 1,
+              "start_index": 941
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "query_id": "Q014",
+      "category": "multi_evidence",
+      "task": "question_retrieval",
+      "query": "در اطلاعیه ۱۰، واحد دارای پروانه فروش چه محدودیتی برای مونتاژ طلا دارد و اگر به خدمات ساخت نیاز داشته باشد از چه مسیری باید اقدام کند؟",
+      "tags": [
+        "multi_evidence",
+        "multi_page"
+      ],
+      "filters": null,
+      "answerable": true,
+      "evidence_requirement": "all",
+      "reference_answer": "مونتاژ در واحد عرضه مجاز نیست؛ خدمات ساخت باید از کارگاه دارای مجوز تولید و کد استاندارد انجام شود.",
+      "evidence": [
+        {
+          "evidence_id": "E1",
+          "document_id": "31560ed24f1002af",
+          "quote": "واحدهای دارای پروانه فروش و عرضه تحت هیچ شرایطی مجاز به انجام عملیات ساخت، مونتاژ",
+          "image_verified": false,
+          "text_verified": true,
+          "matching_chunks": [
+            {
+              "local_path": "31560ed24f1002af/001_7715a0d57bef.jpg",
+              "page_index": 1,
+              "start_index": 615
+            }
+          ]
+        },
+        {
+          "evidence_id": "E2",
+          "document_id": "31560ed24f1002af",
+          "quote": "فقط مجازند از طریق کارگاه‌های دارای مجوز تولید و کد استاندارد اقدام نمایند",
+          "image_verified": false,
+          "text_verified": true,
+          "matching_chunks": [
+            {
+              "local_path": "31560ed24f1002af/002_9a44747dc256.jpg",
+              "page_index": 2,
+              "start_index": 972
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "query_id": "Q015",
+      "category": "filtered",
+      "task": "question_retrieval",
+      "query": "برای تحویل گرفتن نمونه طلای آزمایش‌شده چه مدارکی لازم است؟",
+      "tags": [
+        "filter",
+        "exact_match",
+        "paired_control"
+      ],
+      "filters": {
+        "must": [
+          {
+            "key": "document_id",
+            "match": {
+              "value": "21bb7f185dc9330a"
+            }
+          }
+        ]
+      },
+      "answerable": true,
+      "evidence_requirement": "all",
+      "reference_answer": "قبض و کارت شناسایی معتبر.",
+      "evidence": [
+        {
+          "evidence_id": "E1",
+          "document_id": "21bb7f185dc9330a",
+          "quote": "با در دست داشتن قبض و کارت شناسایی معتبر",
+          "image_verified": false,
+          "text_verified": true,
+          "matching_chunks": [
+            {
+              "local_path": "21bb7f185dc9330a/001_d1b64416f8a4.jpg",
+              "page_index": 1,
+              "start_index": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "query_id": "Q016",
+      "category": "filtered",
+      "task": "question_retrieval",
+      "query": "در صفحه دوم اطلاعیه ۱۰، ساخت مصنوعات ترکیبی طلا و نقره چه حکمی دارد؟",
+      "tags": [
+        "filter",
+        "page"
+      ],
+      "filters": {
+        "must": [
+          {
+            "key": "document_id",
+            "match": {
+              "value": "31560ed24f1002af"
+            }
+          },
+          {
+            "key": "page_index",
+            "match": {
+              "value": 2
+            }
+          }
+        ]
+      },
+      "answerable": true,
+      "evidence_requirement": "all",
+      "reference_answer": "طبق متن اطلاعیه، تخلف و ممنوع است.",
+      "evidence": [
+        {
+          "evidence_id": "E1",
+          "document_id": "31560ed24f1002af",
+          "quote": "هرگونه تولید مصنوعات ترکیبی اعم از طلا و نقره، طلا و پلاتین، طلا و بدل، تخلف و ممنوع می‌باشد",
+          "image_verified": false,
+          "text_verified": true,
+          "matching_chunks": [
+            {
+              "local_path": "31560ed24f1002af/002_9a44747dc256.jpg",
+              "page_index": 2,
+              "start_index": 972
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "query_id": "Q017",
+      "category": "filtered",
+      "task": "question_retrieval",
+      "query": "در اطلاعیه‌های منتشرشده در سال میلادی ۲۰۲۴، مدت بایگانی تصویر کارت ملی خریدار چقدر ذکر شده است؟",
+      "tags": [
+        "filter",
+        "publication_date",
+        "numeric"
+      ],
+      "filters": {
+        "must": [
+          {
+            "key": "published_at",
+            "range": {
+              "gte": "2024-01-01T00:00:00Z",
+              "lt": "2025-01-01T00:00:00Z"
+            }
+          }
+        ]
+      },
+      "answerable": true,
+      "evidence_requirement": "all",
+      "reference_answer": "حداقل ۵ سال.",
+      "evidence": [
+        {
+          "evidence_id": "E1",
+          "document_id": "f363269fe76812c9",
+          "quote": "بایگانی تصویر کارت ملی به مدت حداقل ۵ سال",
+          "image_verified": false,
+          "text_verified": true,
+          "matching_chunks": [
+            {
+              "local_path": "f363269fe76812c9/001_ff8d26675874.jpg",
+              "page_index": 1,
+              "start_index": 985
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "query_id": "Q018",
+      "category": "filtered",
+      "task": "question_retrieval",
+      "query": "در اطلاعیه‌های منتشرشده در سال میلادی ۲۰۲۶، کدام واژه باید از تابلو و شیشه واحد صنفی حذف شود؟",
+      "tags": [
+        "filter",
+        "publication_date"
+      ],
+      "filters": {
+        "must": [
+          {
+            "key": "published_at",
+            "range": {
+              "gte": "2026-01-01T00:00:00Z",
+              "lt": "2027-01-01T00:00:00Z"
+            }
+          }
+        ]
+      },
+      "answerable": true,
+      "evidence_requirement": "all",
+      "reference_answer": "واژه «صراف».",
+      "evidence": [
+        {
+          "evidence_id": "E1",
+          "document_id": "68edade7472048da",
+          "quote": "حذف واژه صراف از تابلوها و شیشه واحد صنفی خود",
+          "image_verified": false,
+          "text_verified": true,
+          "matching_chunks": [
+            {
+              "local_path": "68edade7472048da/001_c124c67580db.jpg",
+              "page_index": 1,
+              "start_index": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "query_id": "Q019",
+      "category": "filter_excluded",
+      "task": "question_retrieval",
+      "query": "برای تحویل گرفتن نمونه طلای آزمایش‌شده چه مدارکی لازم است؟",
+      "tags": [
+        "unanswerable",
+        "filter_excludes_evidence",
+        "paired_control"
+      ],
+      "filters": {
+        "must": [
+          {
+            "key": "document_id",
+            "match": {
+              "value": "0361622d1d50e419"
+            }
+          }
+        ]
+      },
+      "answerable": false,
+      "evidence_requirement": "none",
+      "reference_answer": "در اطلاعیه مجازشده توسط فیلتر، این اطلاعات وجود ندارد.",
+      "evidence": []
+    },
+    {
+      "query_id": "Q020",
+      "category": "unanswerable",
+      "task": "question_retrieval",
+      "query": "طبق اطلاعیه ۴۶، هزینه دقیق تحویل گرفتن نمونه طلای آزمایش‌شده چند ریال است؟",
+      "tags": [
+        "unanswerable",
+        "missing_detail",
+        "numeric"
+      ],
+      "filters": {
+        "must": [
+          {
+            "key": "document_id",
+            "match": {
+              "value": "21bb7f185dc9330a"
+            }
+          }
+        ]
+      },
+      "answerable": false,
+      "evidence_requirement": "none",
+      "reference_answer": "در اطلاعیه ۴۶ مبلغی برای تحویل نمونه تعیین نشده است.",
+      "evidence": []
+    }
+  ]
+}
