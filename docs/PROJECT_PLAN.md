@@ -1,6 +1,15 @@
 # Project 4 plan
 
-## Current milestone: close Phase 0
+## Current work · Phase 1 router comparison
+
+The [first comparison](../reports/phase-1.md) covers rules and Qwen on 37
+Persian cases. The Jev run is pending. Start with the
+[router notebook](../src/notebooks/01_router_basics.ipynb).
+Phase 0 source approvals remain open. We started the routing comparison early
+using questions already in the project. This change to the original schedule
+does not grant source permissions. No new collection or ingestion took place.
+
+## Original Phase 0 plan
 
 1. Record source approvals and the approved Gmail draft-only/test endpoint.
 2. Verify Divar initialization, tool discovery and one minimal listing search;
