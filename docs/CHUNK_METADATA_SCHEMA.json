@@ -1,0 +1,245 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "document_id": {
+      "minLength": 1,
+      "title": "Document Id",
+      "type": "string"
+    },
+    "source_id": {
+      "minLength": 1,
+      "title": "Source Id",
+      "type": "string"
+    },
+    "source_uri": {
+      "minLength": 1,
+      "title": "Source Uri",
+      "type": "string"
+    },
+    "source_title": {
+      "minLength": 1,
+      "title": "Source Title",
+      "type": "string"
+    },
+    "source_type": {
+      "minLength": 1,
+      "title": "Source Type",
+      "type": "string"
+    },
+    "publisher": {
+      "minLength": 1,
+      "title": "Publisher",
+      "type": "string"
+    },
+    "permission_status": {
+      "enum": [
+        "approved",
+        "synthetic"
+      ],
+      "title": "Permission Status",
+      "type": "string"
+    },
+    "language": {
+      "minLength": 1,
+      "title": "Language",
+      "type": "string"
+    },
+    "retrieved_at": {
+      "format": "date-time",
+      "title": "Retrieved At",
+      "type": "string"
+    },
+    "document_hash": {
+      "minLength": 1,
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Document Hash",
+      "type": "string"
+    },
+    "published_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Published At"
+    },
+    "page": {
+      "anyOf": [
+        {
+          "minimum": 1,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Page"
+    },
+    "content_kind": {
+      "default": "text",
+      "minLength": 1,
+      "title": "Content Kind",
+      "type": "string"
+    },
+    "table_id": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Table Id"
+    },
+    "table_caption": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Table Caption"
+    },
+    "table_headers": {
+      "anyOf": [
+        {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Table Headers"
+    },
+    "ocr_method": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Ocr Method"
+    },
+    "ocr_quality": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Ocr Quality"
+    },
+    "chunk_id": {
+      "minLength": 1,
+      "title": "Chunk Id",
+      "type": "string"
+    },
+    "text": {
+      "minLength": 1,
+      "title": "Text",
+      "type": "string"
+    },
+    "section_path": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Section Path",
+      "type": "array"
+    },
+    "chunk_index": {
+      "minimum": 0,
+      "title": "Chunk Index",
+      "type": "integer"
+    },
+    "chunker": {
+      "enum": [
+        "fixed",
+        "structure"
+      ],
+      "title": "Chunker",
+      "type": "string"
+    },
+    "chunker_version": {
+      "const": "1",
+      "default": "1",
+      "title": "Chunker Version",
+      "type": "string"
+    },
+    "size_limit": {
+      "exclusiveMinimum": 0,
+      "title": "Size Limit",
+      "type": "integer"
+    },
+    "chunk_size_chars": {
+      "exclusiveMinimum": 0,
+      "title": "Chunk Size Chars",
+      "type": "integer"
+    },
+    "overlap_chars": {
+      "minimum": 0,
+      "title": "Overlap Chars",
+      "type": "integer"
+    },
+    "start_char": {
+      "minimum": 0,
+      "title": "Start Char",
+      "type": "integer"
+    },
+    "end_char": {
+      "exclusiveMinimum": 0,
+      "title": "End Char",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "document_id",
+    "source_id",
+    "source_uri",
+    "source_title",
+    "source_type",
+    "publisher",
+    "permission_status",
+    "language",
+    "retrieved_at",
+    "document_hash",
+    "chunk_id",
+    "text",
+    "section_path",
+    "chunk_index",
+    "chunker",
+    "size_limit",
+    "chunk_size_chars",
+    "overlap_chars",
+    "start_char",
+    "end_char"
+  ],
+  "title": "Chunk",
+  "type": "object"
+}
