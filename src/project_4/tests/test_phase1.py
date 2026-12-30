@@ -195,9 +195,60 @@ def test_stopped_run_reuses_only_matching_cases(tmp_path, monkeypatch):
     assert run_live("qwen", cases, tmp_path) == rows
     assert classify.call_count == 3
     rows[0]["question"] = "different input"
-    write_csv(tmp_path / "qwen-v2.csv", rows)
+    write_csv(tmp_path / "qwen.csv", rows)
     with pytest.raises(ValueError, match="does not match"):
-        read_saved(tmp_path / "qwen-v2.csv", "qwen", cases)
+        read_saved(tmp_path / "qwen.csv", "qwen", cases)
+
+
+def test_experiment_config_and_shared_reports(tmp_path, monkeypatch):
+    from project_4.evaluation import phase1
+
+    router = Mock(return_value=Decision("rag", "test"))
+    monkeypatch.setattr(
+        phase1, "model_router", router_factory := Mock(return_value=router)
+    )
+    monkeypatch.setenv("OPENROUTER_API_KEY", "private-test-value")
+    folder = phase1.experiment_folder(tmp_path, "v3")
+    compare(folder, live="qwen")
+    compare(folder, live="jev")
+    compare(folder, live="qwen")
+    assert router_factory.call_count == 2
+    assert router.call_count == 74
+    config = (folder / "config.json").read_text(encoding="utf-8")
+    assert "private-test-value" not in config
+    assert json.loads(config)["qwen"]["settings"]["temperature"] == 0
+    with (folder / "phase-1-metrics.csv").open() as file:
+        assert {row["router"] for row in csv.DictReader(file)} == {
+            "rules",
+            "qwen",
+            "jev",
+        }
+    monkeypatch.setattr(phase1.models, "INSTRUCTION", "new prompt")
+    with pytest.raises(ValueError, match="settings changed"):
+        compare(folder, live="qwen")
+    assert router.call_count == 74
+    compare(phase1.experiment_folder(tmp_path, "v4"), live="qwen")
+    assert router.call_count == 111
+    with pytest.raises(ValueError):
+        phase1.experiment_folder(tmp_path, "../escape")
+
+
+def test_refuse_untracked_or_changed_experiment(tmp_path, monkeypatch):
+    from project_4.evaluation import phase1
+
+    folder = tmp_path / "test"
+    compare(folder)
+    with monkeypatch.context() as settings:
+        settings.setitem(phase1.models.QWEN_SETTINGS, "temperature", 1)
+        with pytest.raises(ValueError, match="settings changed"):
+            compare(folder)
+    benchmark = tmp_path / "changed.jsonl"
+    benchmark.write_bytes(phase1.BENCHMARK.read_bytes() + b"\n")
+    monkeypatch.setattr(phase1, "BENCHMARK", benchmark)
+    with pytest.raises(ValueError, match="settings changed"):
+        compare(folder)
+    with pytest.raises(ValueError, match="Missing config"):
+        compare(tmp_path)
 
 
 def test_offline_comparison_writes_all_cases_without_network(tmp_path, monkeypatch):

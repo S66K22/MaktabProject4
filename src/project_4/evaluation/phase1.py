@@ -2,6 +2,9 @@
 
 import argparse
 import csv
+import hashlib
+import json
+import re
 from collections import Counter
 from datetime import UTC, datetime
 from decimal import Decimal
@@ -12,7 +15,7 @@ from time import perf_counter_ns
 import requests
 
 from project_4.evaluation.benchmark_contract import load_benchmark
-from project_4.routing import ROUTES
+from project_4.routing import ROUTES, models, rules
 from project_4.routing.models import JEV, QWEN, model_router
 from project_4.routing.rules import route_by_rules
 
@@ -73,10 +76,59 @@ def read_saved(path, name, cases):
     return rows
 
 
-def run_live(name, cases, folder=OUTPUT):
-    """Keep each result immediately so a stopped run can reuse completed calls."""
+def experiment_folder(output, experiment):
+    if not re.fullmatch(r"[a-zA-Z0-9_-]+", experiment):
+        raise ValueError(
+            "Use letters, numbers, underscores or hyphens for the experiment name."
+        )
+    folder = output / experiment
+    if folder.resolve().parent != output.resolve():
+        raise ValueError("Experiment must stay inside the output folder.")
+    return folder
+
+
+def check_config(folder, cases, saved=None):
+    """Keep the settings that produced these predictions, without any API keys."""
+    config = {
+        "experiment": folder.name,
+        "benchmark_version": cases[0].benchmark_version,
+        "benchmark_sha256": hashlib.sha256(BENCHMARK.read_bytes()).hexdigest(),
+        "case_ids": [case.case_id for case in cases],
+        "rules": MODELS["rules"],
+        "rules_sha256": hashlib.sha256(Path(rules.__file__).read_bytes()).hexdigest(),
+    }
+    if saved:
+        # A previous CSV may have used a different prompt or model configuration.
+        config["replayed_csv_sha256"] = hashlib.sha256(saved.read_bytes()).hexdigest()
+    else:
+        config["qwen"] = {
+            "model": QWEN,
+            "system_prompt": models.qwen_messages("")[0].content,
+            "settings": models.QWEN_SETTINGS,
+            "structured_output": models.OUTPUT_SETTINGS,
+            "schema": models.RouteResponse.model_json_schema(),
+        }
+        config["jev"] = models.jev_request("{question}")
     folder.mkdir(parents=True, exist_ok=True)
-    path = folder / f"{name}-v2.csv"
+    path = folder / "config.json"
+    if path.exists():
+        if json.loads(path.read_text(encoding="utf-8")) != config:
+            raise ValueError(
+                "Experiment settings changed. Choose a new --experiment name."
+            )
+    elif any(folder.iterdir()):
+        raise ValueError(
+            "Missing config.json in a nonempty folder. Choose a new --experiment name."
+        )
+    else:
+        with path.open("x", encoding="utf-8") as file:
+            json.dump(config, file, ensure_ascii=False, indent=2)
+
+
+def run_live(name, cases, folder):
+    """Keep each result immediately so a stopped run can reuse completed calls."""
+    check_config(folder, cases)
+    path = folder / f"{name}.csv"
     saved = read_saved(path, name, cases) if path.exists() else []
     if len(saved) == len(cases):
         return saved
@@ -153,6 +205,9 @@ def write_csv(path, rows):
 
 def compare(output, live=None, saved=None):
     cases = routing_cases()
+    if live and saved:
+        raise ValueError("Replay saved results separately from live experiments.")
+    check_config(output, cases, saved)
     runs = {"rules": [measure("rules", route_by_rules, case) for case in cases]}
     if saved:
         for name in ("qwen", "jev"):
@@ -161,10 +216,17 @@ def compare(output, live=None, saved=None):
                 runs[name] = rows
         if len(runs) == 1:
             raise ValueError("The saved CSV contains no Qwen or Jev results.")
-    if live:
-        if live in runs:
-            raise ValueError(f"Choose either saved or live results for {live}.")
-        runs[live] = run_live(live, cases)
+    else:
+        for name in ("qwen", "jev"):
+            path = output / f"{name}.csv"
+            if name == live:
+                runs[name] = run_live(name, cases, output)
+            elif path.exists():
+                rows = read_saved(path, name, cases)
+                if len(rows) == len(cases):
+                    runs[name] = rows
+                else:
+                    print(f"Skipping unfinished {name} run. Resume with --live {name}.")
 
     predictions, metrics, confusion = [], [], []
     for name, rows in runs.items():
@@ -184,10 +246,17 @@ def compare(output, live=None, saved=None):
     print(f"Reports saved in {output}")
 
 
+# python -m project_4.evaluation.phase1 --experiment v3 --live qwen
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--experiment", required=True, help="Name of the experiment folder."
+    )
     parser.add_argument("--output", type=Path, default=OUTPUT)
     parser.add_argument("--saved", type=Path, help="Reuse a previous routes CSV.")
     parser.add_argument("--live", choices=("jev", "qwen"), help="Call one paid model.")
     args = parser.parse_args()
-    compare(args.output, args.live, args.saved)
+    try:
+        compare(experiment_folder(args.output, args.experiment), args.live, args.saved)
+    except ValueError as error:
+        parser.error(str(error))

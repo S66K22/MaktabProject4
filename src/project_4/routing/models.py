@@ -40,25 +40,25 @@ def qwen_messages(question: str) -> list[SystemMessage | HumanMessage]:
     ]
 
 
+QWEN_SETTINGS = {
+    "temperature": 0,
+    "max_tokens": 32,
+    "max_retries": 0,
+    "timeout": 45_000,
+    "openrouter_provider": {
+        "data_collection": "deny",
+        "require_parameters": True,
+        # The OpenRouter SDK expects strings for these price limits.
+        "max_price": {"prompt": "0.15", "completion": "0.5", "request": "0"},
+    },
+}
+OUTPUT_SETTINGS = {"method": "json_schema", "strict": True, "include_raw": True}
+
+
 def build_qwen(key: str):
-    llm = ChatOpenRouter(
-        model=QWEN,
-        api_key=key,
-        temperature=0,
-        max_tokens=32,
-        max_retries=0,
-        timeout=45_000,
-        openrouter_provider={
-            "data_collection": "deny",
-            "require_parameters": True,
-            # The OpenRouter SDK expects strings for these price limits.
-            "max_price": {"prompt": "0.15", "completion": "0.5", "request": "0"},
-        },
-    )
+    llm = ChatOpenRouter(model=QWEN, api_key=key, **QWEN_SETTINGS)
     # Keep the original AIMessage for token counts and billing.
-    return llm.with_structured_output(
-        RouteResponse, method="json_schema", strict=True, include_raw=True
-    )
+    return llm.with_structured_output(RouteResponse, **OUTPUT_SETTINGS)
 
 
 def jev_request(question: str) -> dict:
