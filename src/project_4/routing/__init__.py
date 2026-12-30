@@ -6,6 +6,9 @@ from decimal import Decimal
 # Both model routers see these same six choices.
 ROUTES = {
     "rag": "Look up a fact, rule or notice about gold or the trade in documents. "
+    "This includes shop security, business licenses, workshop requirements, "
+    "laboratory regulations and professional responsibilities, even when "
+    "the question does not mention gold or jewelry. "
     "Choose this even if the documents might lack the answer.",
     "quote": "Look up a market rate for a specific currency, coin or gold purity "
     "in a specified market. Never use a seller's asking price as a market rate.",
