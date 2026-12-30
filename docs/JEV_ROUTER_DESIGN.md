@@ -60,16 +60,16 @@ model inputs. It compares each prediction with the expected label afterwards.
 
 ## Run it from the project folder
 
-This command runs only the local rules and writes to `outputs/phase1/`.
+This command runs the local rules in a new folder called `outputs/phase1/practice/`.
 
 ```powershell
-.venv/Scripts/python.exe -m project_4.evaluation.phase1
+.venv/Scripts/python.exe -m project_4.evaluation.phase1 --experiment practice
 ```
 
 This command adds the saved Qwen predictions without making a paid request.
 
 ```powershell
-.venv/Scripts/python.exe -m project_4.evaluation.phase1 --saved reports/phase-1-routes.csv
+.venv/Scripts/python.exe -m project_4.evaluation.phase1 --experiment original_replay --saved reports/phase-1-routes.csv
 ```
 
 ### Optional paid comparisons
@@ -77,20 +77,28 @@ This command adds the saved Qwen predictions without making a paid request.
 Both models use `OPENROUTER_API_KEY` in the ignored `.env` file. Keep the key
 private. Only run these commands if you want to pay for new predictions.
 The original Qwen results used plain text. The new comparison uses structured
-output. Its checkpoints are `outputs/phase1/qwen-v2.csv` and `outputs/phase1/jev-v2.csv`.
-The commands reuse completed rows from those files.
+output. Choose a name such as `v3` or `persian_prompt`. The program creates a
+folder under `outputs/phase1/` or the base directory you give to `--output`.
+It saves `config.json`, the reports, and one checkpoint per live model
+(`qwen.csv` or `jev.csv`). Repeating a command resumes that model. Completed
+models in the same folder automatically appear in the comparison.
+
+The program compares the saved prompts, models, settings, schema, rules and
+benchmark before reusing results. Choose a fresh name when these change.
+Use a separate name for `--saved` replays. A replay tracks the source CSV
+by its hash because the original prompt may be unknown. Older checkpoints
+outside named folders are never reused automatically.
 
 To run Qwen with `OPENROUTER_API_KEY` on a new machine, run
 
 ```powershell
-.venv/Scripts/python.exe -m project_4.evaluation.phase1 --live qwen
+.venv/Scripts/python.exe -m project_4.evaluation.phase1 --experiment v4 --live qwen
 ```
 
 Then include Jev alongside the new Qwen results with
 
 ```powershell
-.venv/Scripts/python.exe -m project_4.evaluation.phase1 --live jev --saved outputs/phase1/qwen-v2.csv
+.venv/Scripts/python.exe -m project_4.evaluation.phase1 --experiment v4 --live jev
 ```
 
-See the [measured results and mistakes](../reports/phase-1.md). Jev still needs
-a live run before we can finish the three-way comparison.
+See the [measured results and mistakes](../reports/phase-1.md). Jev selected the expected route on all 37 development cases in v4.

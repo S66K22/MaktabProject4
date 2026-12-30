@@ -2,8 +2,8 @@
 
 ## Current work · Phase 1 router comparison
 
-The [first comparison](../reports/phase-1.md) covers rules and Qwen on 37
-Persian cases. The Jev run is pending. Start with the
+The [v4 comparison](../reports/phase-1.md) covers rules, Qwen and Jev on 37
+Persian cases. Jev is the selected router. Start with the
 [router notebook](../src/notebooks/01_router_basics.ipynb).
 Phase 0 source approvals remain open. We started the routing comparison early
 using questions already in the project. This change to the original schedule

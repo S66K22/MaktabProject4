@@ -1,6 +1,10 @@
 # Model research and selection plan
 
-## Phase 1 router update · 27 December 2026
+## Router choice for Phase 2
+
+Use Jev 1.16 with the broader v4 document description. It scored 37/37, ahead of local rules (36) and Qwen (32). Keep rules as the free baseline. The same questions informed the prompt change, so test new wording before deployment. See the [comparison](../reports/phase-1.md).
+
+## Historical Phase 1 router update · 27 December 2026
 
 The [first comparison](../reports/phase-1.md) uses 37 Persian requests. We test
 one decision per request. A model only chooses which step to take next.

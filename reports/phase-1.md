@@ -1,4 +1,25 @@
-# Phase 1 · Which next step did each method choose?
+# Phase 1 router comparison | 30 December 2026
+
+Use **Jev 1.16** for Phase 2. Keep rules as a free baseline. Jev handled all five requests needing clarification and all five out-of-scope requests. It also cost less than Qwen. No router answered questions or ran tools.
+
+| Router | v3 correct | v4 correct | v4 accuracy | Macro-F1 | Median ms | P95 ms | Total USD |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Rules v1 | 36 | 36 | 97.30% | 0.9806 | 0.0143 | 0.4943 | 0 |
+| Qwen3-30B-A3B-Instruct-2507 | 31 | 32 | 86.49% | 0.8475 | 1545 | 3468 | 0.00086862 |
+| Jev 1.16 | 36 | 37 | 100% | 1.0000 | 773 | 2056 | 0.00045864 |
+
+The two runs used the same 37 Persian development questions. Only the experiment name and RAG instructions changed. We added shop security, licenses, workshops, laboratory rules and professional duties, even without explicit gold or jewelry terms. Both models now send RET-Q006 about shop window protection to document search. Rules still reject it.
+
+Qwen also fixed RET-Q007, RET-Q009 and SYS-010. It newly missed RET-Q010 (asked for details), RET-Q011 (rejected) and SYS-007 (selected quote too early). RET-Q005 and SYS-008 remained wrong. Neither model treated a Divar search as a market quote.
+
+We revised the prompt after seeing these cases. Scores may change on new questions. The live runs overlapped, so network timing may vary. Search should check the retrieved text before answering. A correct route alone cannot establish that documents contain the answer.
+
+See [predictions](phase-1-routes.csv), [metrics](phase-1-metrics.csv), [confusion counts](phase-1-confusion.csv) and [setup and reproduction commands](../docs/JEV_ROUTER_DESIGN.md). Use a fresh folder for a new paid run.
+
+## Historical plain-text run
+
+The following notes describe the earlier run. The CSV files now contain v4.
+
 
 **27 December 2026 · In progress.** The rules picked the expected route for
 36 of 37 cases. Qwen picked it for 27. Jev still needs a live run through OpenRouter. We cannot select a final router from this experiment.
@@ -91,10 +112,10 @@ were returned. Jev is configured for `jev-1.16.0` with one Choice question.
 From the project folder, rerun the rules and score the saved model choices with
 
 ```powershell
-.venv/Scripts/python.exe -m project_4.evaluation.phase1 --saved reports/phase-1-routes.csv
+.venv/Scripts/python.exe -m project_4.evaluation.phase1 --experiment original_replay --saved reports/phase-1-routes.csv
 ```
 
-The new files go to `outputs/phase1/`. Local timings will change. See the
+The new files go to `outputs/phase1/original_replay/`. Local timings will change. See the
 [router guide](../docs/JEV_ROUTER_DESIGN.md) for live runs and the
 [model notes](../docs/MODEL_SELECTION.md) for the selection evidence.
 

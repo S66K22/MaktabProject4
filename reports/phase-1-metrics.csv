@@ -1,3 +1,4 @@
 router,model,first_case_utc,cases,correct,accuracy,macro_f1,clarify_correct,clarify_cases,p50_ms,p95_ms,cost_usd,cost_basis
-rules,rules-v1,2026-12-27T14:04:20+00:00,37,36,0.972973,0.980575,5,5,0.0141,0.4096,0,local
-qwen,qwen/qwen3-30b-a3b-instruct-2507,2026-12-27T14:03:30+00:00,37,27,0.72973,0.770238,3,5,1064.5424,1699.4059,0.00075613,OpenRouter usage
+rules,rules-v1,2026-12-30T17:58:49+00:00,37,36,0.972973,0.980575,5,5,0.0143,0.4943,0,local
+qwen,qwen/qwen3-30b-a3b-instruct-2507,2026-12-30T17:57:40+00:00,37,32,0.864865,0.847525,3,5,1544.9972,3467.7108,0.00086862,OpenRouter usage
+jev,typesafe/jev-1.16,2026-12-30T17:57:54+00:00,37,37,1.0,1.0,5,5,772.7801,2056.4043,0.000458640,OpenRouter usage

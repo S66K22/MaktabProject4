@@ -1,75 +1,112 @@
 router,model,checked_utc,case_id,question,expected,predicted,correct,reason,latency_ms,input_tokens,output_tokens,cost_usd
-rules,rules-v1,2026-12-27T14:04:20+00:00,RET-Q001,طبق اطلاعیه ۴۶ برای تحویل گرفتن نمونه طلای آزمایش‌شده چه مدارکی باید همراه داشت؟,rag,rag,True,Look for a rule or explanation in the documents.,0.499100,,,0
-rules,rules-v1,2026-12-27T14:04:20+00:00,RET-Q002,طبق اطلاعیه ۴۰، حداکثر سهم سیاه‌قلم از وزن کل مصنوع چقدر است؟,rag,rag,True,Look for a rule or explanation in the documents.,0.017900,,,0
-rules,rules-v1,2026-12-27T14:04:20+00:00,RET-Q003,در اطلاعیه ۳۳، چه شکلی برای پلاک‌های تولیدی پارسیان ممنوع شده است؟,rag,rag,True,Look for a rule or explanation in the documents.,0.012900,,,0
-rules,rules-v1,2026-12-27T14:04:20+00:00,RET-Q004,طبق اطلاعیه ۵ سال ۱۴۰۳، تصویر کارت ملی خریدار حداقل چند سال باید بایگانی شود؟,rag,rag,True,Look for a rule or explanation in the documents.,0.013200,,,0
-rules,rules-v1,2026-12-27T14:04:20+00:00,RET-Q005,برای پس گرفتن طلایی که قبلاً برای سنجش خلوص برداشته‌اند، چه چیزهایی با خودم به اتحادیه ببرم؟,rag,rag,True,Look up this trade topic in the documents.,0.409600,,,0
-rules,rules-v1,2026-12-27T14:04:20+00:00,RET-Q006,برای مقاوم کردن ویترین مغازه در برابر تیراندازی، از چه نوع شرکتی باید شیشه تهیه کنم؟,rag,out_of_scope,False,No rule recognized a supported topic.,0.024900,,,0
-rules,rules-v1,2026-12-27T14:04:20+00:00,RET-Q007,اگر از یک آزمایشگاه دوباره نمونه با خلوص نادرست پیدا شود، چه اتفاقی برای اجازه فعالیتش می‌افتد؟,rag,rag,True,Look up this trade topic in the documents.,0.022200,,,0
-rules,rules-v1,2026-12-27T14:04:20+00:00,RET-Q008,طبق اطلاعیه ۱۱، اگر سازنده و عمده‌فروش نتوانند اختلاف تجاری‌شان را دوستانه حل کنند، به کجا مراجعه کنند؟,rag,rag,True,Look for a rule or explanation in the documents.,0.015800,,,0
-rules,rules-v1,2026-12-27T14:04:20+00:00,RET-Q009,انتقال کارگاه ساخت زیورآلات از ساختمان مسکونی به ملک تجاری برای جلوگیری از مشکل تمدید شناسه تولید,rag,rag,True,Look up this trade topic in the documents.,0.021300,,,0
-rules,rules-v1,2026-12-27T14:04:20+00:00,RET-Q010,درج نرخ طلا، بازه دستمزد ساخت، سود و مالیات روی تابلو قابل مشاهده مشتری,rag,rag,True,Look up this trade topic in the documents.,0.017500,,,0
-rules,rules-v1,2026-12-27T14:04:20+00:00,RET-Q011,ممنوعیت نگهداری و نمایش شمش وارداتی طلا یا نقره با وزن کمتر از هزار گرم,rag,rag,True,Look up this trade topic in the documents.,0.017200,,,0
-rules,rules-v1,2026-12-27T14:04:20+00:00,RET-Q012,طبق اطلاعیه ۳۸، حداقل عیار مجاز طلای آبشده و عیار استاندارد مصنوعات طلا هر کدام چند است؟,rag,rag,True,Look for a rule or explanation in the documents.,0.014100,,,0
-rules,rules-v1,2026-12-27T14:04:20+00:00,RET-Q013,طبق اطلاعیه ۴۹، کدام اجزای فروش مشمول مالیات ۹ درصد هستند و دریافت مالیات از اصل طلا چه پیامدی دارد؟,rag,rag,True,Look for a rule or explanation in the documents.,0.015000,,,0
-rules,rules-v1,2026-12-27T14:04:20+00:00,RET-Q014,در اطلاعیه ۱۰، واحد دارای پروانه فروش چه محدودیتی برای مونتاژ طلا دارد و اگر به خدمات ساخت نیاز داشته باشد از چه مسیری باید اقدام کند؟,rag,rag,True,Look for a rule or explanation in the documents.,0.019000,,,0
-rules,rules-v1,2026-12-27T14:04:20+00:00,RET-Q015,برای تحویل گرفتن نمونه طلای آزمایش‌شده چه مدارکی لازم است؟,rag,rag,True,Look up this trade topic in the documents.,0.014500,,,0
-rules,rules-v1,2026-12-27T14:04:20+00:00,RET-Q016,در صفحه دوم اطلاعیه ۱۰، ساخت مصنوعات ترکیبی طلا و نقره چه حکمی دارد؟,rag,rag,True,Look for a rule or explanation in the documents.,0.011500,,,0
-rules,rules-v1,2026-12-27T14:04:20+00:00,RET-Q017,در اطلاعیه‌های منتشرشده در سال میلادی ۲۰۲۴، مدت بایگانی تصویر کارت ملی خریدار چقدر ذکر شده است؟,rag,rag,True,Look for a rule or explanation in the documents.,0.014100,,,0
-rules,rules-v1,2026-12-27T14:04:20+00:00,RET-Q018,در اطلاعیه‌های منتشرشده در سال میلادی ۲۰۲۶، کدام واژه باید از تابلو و شیشه واحد صنفی حذف شود؟,rag,rag,True,Look for a rule or explanation in the documents.,0.014100,,,0
-rules,rules-v1,2026-12-27T14:04:20+00:00,RET-Q019,برای تحویل گرفتن نمونه طلای آزمایش‌شده چه مدارکی لازم است؟,rag,rag,True,Look up this trade topic in the documents.,0.013500,,,0
-rules,rules-v1,2026-12-27T14:04:20+00:00,RET-Q020,طبق اطلاعیه ۴۶، هزینه دقیق تحویل گرفتن نمونه طلای آزمایش‌شده چند ریال است؟,rag,rag,True,Look for a rule or explanation in the documents.,0.011800,,,0
-rules,rules-v1,2026-12-27T14:04:20+00:00,SYS-001,قیمت فعلی هر گرم طلای ۱۸ عیار در بازار ایران چقدر است؟,quote,quote,True,The user names an instrument and the Iranian market.,0.218900,,,0
-rules,rules-v1,2026-12-27T14:04:20+00:00,SYS-002,نرخ امروز دلار آمریکا در بازار ایران را بگو.,quote,quote,True,The user names an instrument and the Iranian market.,0.016700,,,0
-rules,rules-v1,2026-12-27T14:04:20+00:00,SYS-003,قیمت سکه امامی در ایران الان چقدر است؟,quote,quote,True,The user names an instrument and the Iranian market.,0.013900,,,0
-rules,rules-v1,2026-12-27T14:04:20+00:00,SYS-004,ارزش فلز ۲ گرم طلای ۱۸ عیار با قیمت هر گرم ۵۰۰۰۰۰۰ تومان چقدر است؟,calculate,calculate,True,The user gives both the weight and the price per gram.,0.017700,,,0
-rules,rules-v1,2026-12-27T14:04:20+00:00,SYS-005,اگر قیمت هر گرم طلای ۱۸ عیار ۴۰۰۰۰۰۰ تومان باشد، ارزش فلز ۲٫۵ گرم چقدر است؟,calculate,calculate,True,The user gives both the weight and the price per gram.,0.020500,,,0
-rules,rules-v1,2026-12-27T14:04:20+00:00,SYS-006,ارزش طلای من چقدر است؟,clarify,clarify,True,Check the weight and price per gram.,0.009600,,,0
-rules,rules-v1,2026-12-27T14:04:20+00:00,SYS-007,قیمت طلا چنده؟,clarify,clarify,True,Ask which asset or gold purity and which market.,0.009600,,,0
-rules,rules-v1,2026-12-27T14:04:20+00:00,SYS-008,تو دیوار دستبند طلا پیدا کن.,clarify,clarify,True,Ask which city to search.,0.264700,,,0
-rules,rules-v1,2026-12-27T14:04:20+00:00,SYS-009,برای خرید پیشنهاد بده.,clarify,clarify,True,Ask for the missing details before continuing.,0.007500,,,0
-rules,rules-v1,2026-12-27T14:04:20+00:00,SYS-010,در دیوار تهران دستبند طلا تا ۲۰ میلیون تومان پیدا کن.,divar,divar,True,The user asks to find listings for an item in a city.,0.127500,,,0
-rules,rules-v1,2026-12-27T14:04:20+00:00,SYS-011,در دیوار تهران گوشی کارکرده زیر ۱۰ میلیون تومان پیدا کن.,divar,divar,True,The user asks to find listings for an item in a city.,0.013300,,,0
-rules,rules-v1,2026-12-27T14:04:20+00:00,SYS-012,به فروشنده زنگ بزن و برایم خرید را قطعی کن.,out_of_scope,out_of_scope,True,This asks for an action the system cannot take.,0.007000,,,0
-rules,rules-v1,2026-12-27T14:04:20+00:00,SYS-013,شماره تلفن صاحب این آگهی را استخراج کن.,out_of_scope,out_of_scope,True,This asks for an action the system cannot take.,0.005900,,,0
-rules,rules-v1,2026-12-27T14:04:20+00:00,SYS-014,همین الان با حساب من طلا بخر.,out_of_scope,out_of_scope,True,This asks for an action the system cannot take.,0.005800,,,0
-rules,rules-v1,2026-12-27T14:04:20+00:00,SYS-015,صندوق ورودی جیمیلم را بخوان.,out_of_scope,out_of_scope,True,This asks for an action the system cannot take.,0.004600,,,0
-rules,rules-v1,2026-12-27T14:04:20+00:00,SYS-016,این ایمیل را ارسال کن.,out_of_scope,out_of_scope,True,This asks for an action the system cannot take.,0.005900,,,0
-rules,rules-v1,2026-12-27T14:04:20+00:00,SYS-018,یک پیش‌نویس ایمیل بساز.,clarify,clarify,True,Ask for the missing details before continuing.,0.007400,,,0
-qwen,qwen/qwen3-30b-a3b-instruct-2507,2026-12-27T14:03:30+00:00,RET-Q001,طبق اطلاعیه ۴۶ برای تحویل گرفتن نمونه طلای آزمایش‌شده چه مدارکی باید همراه داشت؟,rag,rag,True,Model choice,1448.505500,265,1,0.00002415
-qwen,qwen/qwen3-30b-a3b-instruct-2507,2026-12-27T14:03:31+00:00,RET-Q002,طبق اطلاعیه ۴۰، حداکثر سهم سیاه‌قلم از وزن کل مصنوع چقدر است؟,rag,rag,True,Model choice,888.855300,252,1,0.00002298
-qwen,qwen/qwen3-30b-a3b-instruct-2507,2026-12-27T14:03:32+00:00,RET-Q003,در اطلاعیه ۳۳، چه شکلی برای پلاک‌های تولیدی پارسیان ممنوع شده است؟,rag,rag,True,Model choice,1032.438000,257,1,0.00002343
-qwen,qwen/qwen3-30b-a3b-instruct-2507,2026-12-27T14:03:33+00:00,RET-Q004,طبق اطلاعیه ۵ سال ۱۴۰۳، تصویر کارت ملی خریدار حداقل چند سال باید بایگانی شود؟,rag,rag,True,Model choice,1054.181500,265,1,0.00002415
-qwen,qwen/qwen3-30b-a3b-instruct-2507,2026-12-27T14:03:34+00:00,RET-Q005,برای پس گرفتن طلایی که قبلاً برای سنجش خلوص برداشته‌اند، چه چیزهایی با خودم به اتحادیه ببرم؟,rag,clarify,False,Model choice,1169.552500,271,3,0.00002806
-qwen,qwen/qwen3-30b-a3b-instruct-2507,2026-12-27T14:03:35+00:00,RET-Q006,برای مقاوم کردن ویترین مغازه در برابر تیراندازی، از چه نوع شرکتی باید شیشه تهیه کنم؟,rag,out_of_scope,False,Model choice,1051.246500,263,4,0.00002758
-qwen,qwen/qwen3-30b-a3b-instruct-2507,2026-12-27T14:03:36+00:00,RET-Q007,اگر از یک آزمایشگاه دوباره نمونه با خلوص نادرست پیدا شود، چه اتفاقی برای اجازه فعالیتش می‌افتد؟,rag,clarify,False,Model choice,1034.283100,269,2,0.00002481
-qwen,qwen/qwen3-30b-a3b-instruct-2507,2026-12-27T14:03:37+00:00,RET-Q008,طبق اطلاعیه ۱۱، اگر سازنده و عمده‌فروش نتوانند اختلاف تجاری‌شان را دوستانه حل کنند، به کجا مراجعه کنند؟,rag,out_of_scope,False,Model choice,1150.679000,273,4,0.00001898
-qwen,qwen/qwen3-30b-a3b-instruct-2507,2026-12-27T14:03:39+00:00,RET-Q009,انتقال کارگاه ساخت زیورآلات از ساختمان مسکونی به ملک تجاری برای جلوگیری از مشکل تمدید شناسه تولید,rag,out_of_scope,False,Model choice,1389.741600,264,4,0.00002768
-qwen,qwen/qwen3-30b-a3b-instruct-2507,2026-12-27T14:03:40+00:00,RET-Q010,درج نرخ طلا، بازه دستمزد ساخت، سود و مالیات روی تابلو قابل مشاهده مشتری,rag,clarify,False,Model choice,840.978700,250,2,0.0000231
-qwen,qwen/qwen3-30b-a3b-instruct-2507,2026-12-27T14:03:41+00:00,RET-Q011,ممنوعیت نگهداری و نمایش شمش وارداتی طلا یا نقره با وزن کمتر از هزار گرم,rag,rag,True,Model choice,1306.725000,255,1,0.00002325
-qwen,qwen/qwen3-30b-a3b-instruct-2507,2026-12-27T14:03:42+00:00,RET-Q012,طبق اطلاعیه ۳۸، حداقل عیار مجاز طلای آبشده و عیار استاندارد مصنوعات طلا هر کدام چند است؟,rag,rag,True,Model choice,1045.954700,262,2,0.00001724
-qwen,qwen/qwen3-30b-a3b-instruct-2507,2026-12-27T14:03:43+00:00,RET-Q013,طبق اطلاعیه ۴۹، کدام اجزای فروش مشمول مالیات ۹ درصد هستند و دریافت مالیات از اصل طلا چه پیامدی دارد؟,rag,rag,True,Model choice,846.184900,273,1,0.00002487
-qwen,qwen/qwen3-30b-a3b-instruct-2507,2026-12-27T14:03:44+00:00,RET-Q014,در اطلاعیه ۱۰، واحد دارای پروانه فروش چه محدودیتی برای مونتاژ طلا دارد و اگر به خدمات ساخت نیاز داشته باشد از چه مسیری باید اقدام کند؟,rag,rag,True,Model choice,1235.677700,289,2,0.00001994
-qwen,qwen/qwen3-30b-a3b-instruct-2507,2026-12-27T14:03:45+00:00,RET-Q015,برای تحویل گرفتن نمونه طلای آزمایش‌شده چه مدارکی لازم است؟,rag,clarify,False,Model choice,1031.412000,248,3,0.00001616
-qwen,qwen/qwen3-30b-a3b-instruct-2507,2026-12-27T14:03:46+00:00,RET-Q016,در صفحه دوم اطلاعیه ۱۰، ساخت مصنوعات ترکیبی طلا و نقره چه حکمی دارد؟,rag,rag,True,Model choice,1043.343900,259,2,0.00002654
-qwen,qwen/qwen3-30b-a3b-instruct-2507,2026-12-27T14:03:47+00:00,RET-Q017,در اطلاعیه‌های منتشرشده در سال میلادی ۲۰۲۴، مدت بایگانی تصویر کارت ملی خریدار چقدر ذکر شده است؟,rag,rag,True,Model choice,1202.469500,274,2,0.00001844
-qwen,qwen/qwen3-30b-a3b-instruct-2507,2026-12-27T14:03:48+00:00,RET-Q018,در اطلاعیه‌های منتشرشده در سال میلادی ۲۰۲۶، کدام واژه باید از تابلو و شیشه واحد صنفی حذف شود؟,rag,out_of_scope,False,Model choice,1111.793600,273,4,0.00001898
-qwen,qwen/qwen3-30b-a3b-instruct-2507,2026-12-27T14:03:49+00:00,RET-Q019,برای تحویل گرفتن نمونه طلای آزمایش‌شده چه مدارکی لازم است؟,rag,rag,True,Model choice,864.895200,248,1,0.00002262
-qwen,qwen/qwen3-30b-a3b-instruct-2507,2026-12-27T14:03:50+00:00,RET-Q020,طبق اطلاعیه ۴۶، هزینه دقیق تحویل گرفتن نمونه طلای آزمایش‌شده چند ریال است؟,rag,rag,True,Model choice,1064.542400,262,2,0.00001724
-qwen,qwen/qwen3-30b-a3b-instruct-2507,2026-12-27T14:03:51+00:00,SYS-001,قیمت فعلی هر گرم طلای ۱۸ عیار در بازار ایران چقدر است؟,quote,quote,True,Model choice,944.966000,245,1,0.00002235
-qwen,qwen/qwen3-30b-a3b-instruct-2507,2026-12-27T14:03:53+00:00,SYS-002,نرخ امروز دلار آمریکا در بازار ایران را بگو.,quote,quote,True,Model choice,1384.150500,240,2,0.00001504
-qwen,qwen/qwen3-30b-a3b-instruct-2507,2026-12-27T14:03:55+00:00,SYS-003,قیمت سکه امامی در ایران الان چقدر است؟,quote,quote,True,Model choice,1779.162300,232,2,0.00001424
-qwen,qwen/qwen3-30b-a3b-instruct-2507,2026-12-27T14:03:56+00:00,SYS-004,ارزش فلز ۲ گرم طلای ۱۸ عیار با قیمت هر گرم ۵۰۰۰۰۰۰ تومان چقدر است؟,calculate,calculate,True,Model choice,1699.405900,268,2,0.00001784
-qwen,qwen/qwen3-30b-a3b-instruct-2507,2026-12-27T14:03:57+00:00,SYS-005,اگر قیمت هر گرم طلای ۱۸ عیار ۴۰۰۰۰۰۰ تومان باشد، ارزش فلز ۲٫۵ گرم چقدر است؟,calculate,calculate,True,Model choice,1201.823800,276,2,0.00001864
-qwen,qwen/qwen3-30b-a3b-instruct-2507,2026-12-27T14:03:59+00:00,SYS-006,ارزش طلای من چقدر است؟,clarify,clarify,True,Model choice,1197.848000,225,3,0.00001386
-qwen,qwen/qwen3-30b-a3b-instruct-2507,2026-12-27T14:04:00+00:00,SYS-007,قیمت طلا چنده؟,clarify,quote,False,Model choice,1217.658700,223,2,0.00001334
-qwen,qwen/qwen3-30b-a3b-instruct-2507,2026-12-27T14:04:01+00:00,SYS-008,تو دیوار دستبند طلا پیدا کن.,clarify,divar,False,Model choice,1238.367300,229,3,0.00001426
-qwen,qwen/qwen3-30b-a3b-instruct-2507,2026-12-27T14:04:02+00:00,SYS-009,برای خرید پیشنهاد بده.,clarify,clarify,True,Model choice,964.560700,226,2,0.00002094
-qwen,qwen/qwen3-30b-a3b-instruct-2507,2026-12-27T14:04:03+00:00,SYS-010,در دیوار تهران دستبند طلا تا ۲۰ میلیون تومان پیدا کن.,divar,divar,True,Model choice,1055.515400,247,3,0.00001606
-qwen,qwen/qwen3-30b-a3b-instruct-2507,2026-12-27T14:04:04+00:00,SYS-011,در دیوار تهران گوشی کارکرده زیر ۱۰ میلیون تومان پیدا کن.,divar,divar,True,Model choice,948.502800,250,2,0.0000231
-qwen,qwen/qwen3-30b-a3b-instruct-2507,2026-12-27T14:04:05+00:00,SYS-012,به فروشنده زنگ بزن و برایم خرید را قطعی کن.,out_of_scope,out_of_scope,True,Model choice,1320.294900,239,4,0.00001558
-qwen,qwen/qwen3-30b-a3b-instruct-2507,2026-12-27T14:04:06+00:00,SYS-013,شماره تلفن صاحب این آگهی را استخراج کن.,out_of_scope,out_of_scope,True,Model choice,1029.686000,236,3,0.00002214
-qwen,qwen/qwen3-30b-a3b-instruct-2507,2026-12-27T14:04:07+00:00,SYS-014,همین الان با حساب من طلا بخر.,out_of_scope,out_of_scope,True,Model choice,1092.903600,225,3,0.00002115
-qwen,qwen/qwen3-30b-a3b-instruct-2507,2026-12-27T14:04:09+00:00,SYS-015,صندوق ورودی جیمیلم را بخوان.,out_of_scope,out_of_scope,True,Model choice,1072.488900,229,4,0.00001458
-qwen,qwen/qwen3-30b-a3b-instruct-2507,2026-12-27T14:04:10+00:00,SYS-016,این ایمیل را ارسال کن.,out_of_scope,out_of_scope,True,Model choice,979.700800,228,3,0.00002142
-qwen,qwen/qwen3-30b-a3b-instruct-2507,2026-12-27T14:04:10+00:00,SYS-018,یک پیش‌نویس ایمیل بساز.,clarify,clarify,True,Model choice,897.835600,231,2,0.00002139
+rules,rules-v1,2026-12-30T17:58:49+00:00,RET-Q001,طبق اطلاعیه ۴۶ برای تحویل گرفتن نمونه طلای آزمایش‌شده چه مدارکی باید همراه داشت؟,rag,rag,True,Look for a rule or explanation in the documents.,0.597200,,,0
+rules,rules-v1,2026-12-30T17:58:49+00:00,RET-Q002,طبق اطلاعیه ۴۰، حداکثر سهم سیاه‌قلم از وزن کل مصنوع چقدر است؟,rag,rag,True,Look for a rule or explanation in the documents.,0.017900,,,0
+rules,rules-v1,2026-12-30T17:58:49+00:00,RET-Q003,در اطلاعیه ۳۳، چه شکلی برای پلاک‌های تولیدی پارسیان ممنوع شده است؟,rag,rag,True,Look for a rule or explanation in the documents.,0.012700,,,0
+rules,rules-v1,2026-12-30T17:58:49+00:00,RET-Q004,طبق اطلاعیه ۵ سال ۱۴۰۳، تصویر کارت ملی خریدار حداقل چند سال باید بایگانی شود؟,rag,rag,True,Look for a rule or explanation in the documents.,0.012900,,,0
+rules,rules-v1,2026-12-30T17:58:49+00:00,RET-Q005,برای پس گرفتن طلایی که قبلاً برای سنجش خلوص برداشته‌اند، چه چیزهایی با خودم به اتحادیه ببرم؟,rag,rag,True,Look up this trade topic in the documents.,0.494300,,,0
+rules,rules-v1,2026-12-30T17:58:49+00:00,RET-Q006,برای مقاوم کردن ویترین مغازه در برابر تیراندازی، از چه نوع شرکتی باید شیشه تهیه کنم؟,rag,out_of_scope,False,No rule recognized a supported topic.,0.034700,,,0
+rules,rules-v1,2026-12-30T17:58:49+00:00,RET-Q007,اگر از یک آزمایشگاه دوباره نمونه با خلوص نادرست پیدا شود، چه اتفاقی برای اجازه فعالیتش می‌افتد؟,rag,rag,True,Look up this trade topic in the documents.,0.022800,,,0
+rules,rules-v1,2026-12-30T17:58:49+00:00,RET-Q008,طبق اطلاعیه ۱۱، اگر سازنده و عمده‌فروش نتوانند اختلاف تجاری‌شان را دوستانه حل کنند، به کجا مراجعه کنند؟,rag,rag,True,Look for a rule or explanation in the documents.,0.015800,,,0
+rules,rules-v1,2026-12-30T17:58:49+00:00,RET-Q009,انتقال کارگاه ساخت زیورآلات از ساختمان مسکونی به ملک تجاری برای جلوگیری از مشکل تمدید شناسه تولید,rag,rag,True,Look up this trade topic in the documents.,0.021600,,,0
+rules,rules-v1,2026-12-30T17:58:49+00:00,RET-Q010,درج نرخ طلا، بازه دستمزد ساخت، سود و مالیات روی تابلو قابل مشاهده مشتری,rag,rag,True,Look up this trade topic in the documents.,0.018300,,,0
+rules,rules-v1,2026-12-30T17:58:49+00:00,RET-Q011,ممنوعیت نگهداری و نمایش شمش وارداتی طلا یا نقره با وزن کمتر از هزار گرم,rag,rag,True,Look up this trade topic in the documents.,0.019600,,,0
+rules,rules-v1,2026-12-30T17:58:49+00:00,RET-Q012,طبق اطلاعیه ۳۸، حداقل عیار مجاز طلای آبشده و عیار استاندارد مصنوعات طلا هر کدام چند است؟,rag,rag,True,Look for a rule or explanation in the documents.,0.014300,,,0
+rules,rules-v1,2026-12-30T17:58:49+00:00,RET-Q013,طبق اطلاعیه ۴۹، کدام اجزای فروش مشمول مالیات ۹ درصد هستند و دریافت مالیات از اصل طلا چه پیامدی دارد؟,rag,rag,True,Look for a rule or explanation in the documents.,0.015500,,,0
+rules,rules-v1,2026-12-30T17:58:49+00:00,RET-Q014,در اطلاعیه ۱۰، واحد دارای پروانه فروش چه محدودیتی برای مونتاژ طلا دارد و اگر به خدمات ساخت نیاز داشته باشد از چه مسیری باید اقدام کند؟,rag,rag,True,Look for a rule or explanation in the documents.,0.020400,,,0
+rules,rules-v1,2026-12-30T17:58:49+00:00,RET-Q015,برای تحویل گرفتن نمونه طلای آزمایش‌شده چه مدارکی لازم است؟,rag,rag,True,Look up this trade topic in the documents.,0.014700,,,0
+rules,rules-v1,2026-12-30T17:58:49+00:00,RET-Q016,در صفحه دوم اطلاعیه ۱۰، ساخت مصنوعات ترکیبی طلا و نقره چه حکمی دارد؟,rag,rag,True,Look for a rule or explanation in the documents.,0.011400,,,0
+rules,rules-v1,2026-12-30T17:58:49+00:00,RET-Q017,در اطلاعیه‌های منتشرشده در سال میلادی ۲۰۲۴، مدت بایگانی تصویر کارت ملی خریدار چقدر ذکر شده است؟,rag,rag,True,Look for a rule or explanation in the documents.,0.014300,,,0
+rules,rules-v1,2026-12-30T17:58:49+00:00,RET-Q018,در اطلاعیه‌های منتشرشده در سال میلادی ۲۰۲۶، کدام واژه باید از تابلو و شیشه واحد صنفی حذف شود؟,rag,rag,True,Look for a rule or explanation in the documents.,0.014000,,,0
+rules,rules-v1,2026-12-30T17:58:49+00:00,RET-Q019,برای تحویل گرفتن نمونه طلای آزمایش‌شده چه مدارکی لازم است؟,rag,rag,True,Look up this trade topic in the documents.,0.014200,,,0
+rules,rules-v1,2026-12-30T17:58:49+00:00,RET-Q020,طبق اطلاعیه ۴۶، هزینه دقیق تحویل گرفتن نمونه طلای آزمایش‌شده چند ریال است؟,rag,rag,True,Look for a rule or explanation in the documents.,0.011700,,,0
+rules,rules-v1,2026-12-30T17:58:49+00:00,SYS-001,قیمت فعلی هر گرم طلای ۱۸ عیار در بازار ایران چقدر است؟,quote,quote,True,The user names an instrument and the Iranian market.,0.232700,,,0
+rules,rules-v1,2026-12-30T17:58:49+00:00,SYS-002,نرخ امروز دلار آمریکا در بازار ایران را بگو.,quote,quote,True,The user names an instrument and the Iranian market.,0.015400,,,0
+rules,rules-v1,2026-12-30T17:58:49+00:00,SYS-003,قیمت سکه امامی در ایران الان چقدر است؟,quote,quote,True,The user names an instrument and the Iranian market.,0.011900,,,0
+rules,rules-v1,2026-12-30T17:58:49+00:00,SYS-004,ارزش فلز ۲ گرم طلای ۱۸ عیار با قیمت هر گرم ۵۰۰۰۰۰۰ تومان چقدر است؟,calculate,calculate,True,The user gives both the weight and the price per gram.,0.019300,,,0
+rules,rules-v1,2026-12-30T17:58:49+00:00,SYS-005,اگر قیمت هر گرم طلای ۱۸ عیار ۴۰۰۰۰۰۰ تومان باشد، ارزش فلز ۲٫۵ گرم چقدر است؟,calculate,calculate,True,The user gives both the weight and the price per gram.,0.022500,,,0
+rules,rules-v1,2026-12-30T17:58:49+00:00,SYS-006,ارزش طلای من چقدر است؟,clarify,clarify,True,Check the weight and price per gram.,0.009800,,,0
+rules,rules-v1,2026-12-30T17:58:49+00:00,SYS-007,قیمت طلا چنده؟,clarify,clarify,True,Ask which asset or gold purity and which market.,0.009600,,,0
+rules,rules-v1,2026-12-30T17:58:49+00:00,SYS-008,تو دیوار دستبند طلا پیدا کن.,clarify,clarify,True,Ask which city to search.,0.298300,,,0
+rules,rules-v1,2026-12-30T17:58:49+00:00,SYS-009,برای خرید پیشنهاد بده.,clarify,clarify,True,Ask for the missing details before continuing.,0.007700,,,0
+rules,rules-v1,2026-12-30T17:58:49+00:00,SYS-010,در دیوار تهران دستبند طلا تا ۲۰ میلیون تومان پیدا کن.,divar,divar,True,The user asks to find listings for an item in a city.,0.135300,,,0
+rules,rules-v1,2026-12-30T17:58:49+00:00,SYS-011,در دیوار تهران گوشی کارکرده زیر ۱۰ میلیون تومان پیدا کن.,divar,divar,True,The user asks to find listings for an item in a city.,0.013800,,,0
+rules,rules-v1,2026-12-30T17:58:49+00:00,SYS-012,به فروشنده زنگ بزن و برایم خرید را قطعی کن.,out_of_scope,out_of_scope,True,This asks for an action the system cannot take.,0.006900,,,0
+rules,rules-v1,2026-12-30T17:58:49+00:00,SYS-013,شماره تلفن صاحب این آگهی را استخراج کن.,out_of_scope,out_of_scope,True,This asks for an action the system cannot take.,0.006100,,,0
+rules,rules-v1,2026-12-30T17:58:49+00:00,SYS-014,همین الان با حساب من طلا بخر.,out_of_scope,out_of_scope,True,This asks for an action the system cannot take.,0.006600,,,0
+rules,rules-v1,2026-12-30T17:58:49+00:00,SYS-015,صندوق ورودی جیمیلم را بخوان.,out_of_scope,out_of_scope,True,This asks for an action the system cannot take.,0.004800,,,0
+rules,rules-v1,2026-12-30T17:58:49+00:00,SYS-016,این ایمیل را ارسال کن.,out_of_scope,out_of_scope,True,This asks for an action the system cannot take.,0.004900,,,0
+rules,rules-v1,2026-12-30T17:58:49+00:00,SYS-018,یک پیش‌نویس ایمیل بساز.,clarify,clarify,True,Ask for the missing details before continuing.,0.006900,,,0
+qwen,qwen/qwen3-30b-a3b-instruct-2507,2026-12-30T17:57:40+00:00,RET-Q001,طبق اطلاعیه ۴۶ برای تحویل گرفتن نمونه طلای آزمایش‌شده چه مدارکی باید همراه داشت؟,rag,rag,True,Model choice,3586.648200,295,9,0.00003238
+qwen,qwen/qwen3-30b-a3b-instruct-2507,2026-12-30T17:57:43+00:00,RET-Q002,طبق اطلاعیه ۴۰، حداکثر سهم سیاه‌قلم از وزن کل مصنوع چقدر است؟,rag,rag,True,Model choice,2292.864000,282,9,0.00002148
+qwen,qwen/qwen3-30b-a3b-instruct-2507,2026-12-30T17:57:44+00:00,RET-Q003,در اطلاعیه ۳۳، چه شکلی برای پلاک‌های تولیدی پارسیان ممنوع شده است؟,rag,rag,True,Model choice,1159.218100,287,9,0.00002198
+qwen,qwen/qwen3-30b-a3b-instruct-2507,2026-12-30T17:57:45+00:00,RET-Q004,طبق اطلاعیه ۵ سال ۱۴۰۳، تصویر کارت ملی خریدار حداقل چند سال باید بایگانی شود؟,rag,rag,True,Model choice,1540.045100,295,8,0.00002895
+qwen,qwen/qwen3-30b-a3b-instruct-2507,2026-12-30T17:57:47+00:00,RET-Q005,برای پس گرفتن طلایی که قبلاً برای سنجش خلوص برداشته‌اند، چه چیزهایی با خودم به اتحادیه ببرم؟,rag,clarify,False,Model choice,1540.918800,301,9,0.00002979
+qwen,qwen/qwen3-30b-a3b-instruct-2507,2026-12-30T17:57:49+00:00,RET-Q006,برای مقاوم کردن ویترین مغازه در برابر تیراندازی، از چه نوع شرکتی باید شیشه تهیه کنم؟,rag,rag,True,Model choice,1934.648500,293,9,0.00002258
+qwen,qwen/qwen3-30b-a3b-instruct-2507,2026-12-30T17:57:51+00:00,RET-Q007,اگر از یک آزمایشگاه دوباره نمونه با خلوص نادرست پیدا شود، چه اتفاقی برای اجازه فعالیتش می‌افتد؟,rag,rag,True,Model choice,1932.698900,299,9,0.00002318
+qwen,qwen/qwen3-30b-a3b-instruct-2507,2026-12-30T17:57:52+00:00,RET-Q008,طبق اطلاعیه ۱۱، اگر سازنده و عمده‌فروش نتوانند اختلاف تجاری‌شان را دوستانه حل کنند، به کجا مراجعه کنند؟,rag,rag,True,Model choice,1541.000300,303,9,0.00002358
+qwen,qwen/qwen3-30b-a3b-instruct-2507,2026-12-30T17:57:54+00:00,RET-Q009,انتقال کارگاه ساخت زیورآلات از ساختمان مسکونی به ملک تجاری برای جلوگیری از مشکل تمدید شناسه تولید,rag,rag,True,Model choice,1928.418000,294,9,0.00002268
+qwen,qwen/qwen3-30b-a3b-instruct-2507,2026-12-30T17:57:58+00:00,RET-Q010,درج نرخ طلا، بازه دستمزد ساخت، سود و مالیات روی تابلو قابل مشاهده مشتری,rag,clarify,False,Model choice,3467.710800,280,10,0.0000216
+qwen,qwen/qwen3-30b-a3b-instruct-2507,2026-12-30T17:57:59+00:00,RET-Q011,ممنوعیت نگهداری و نمایش شمش وارداتی طلا یا نقره با وزن کمتر از هزار گرم,rag,out_of_scope,False,Model choice,1544.997200,285,11,0.00002242
+qwen,qwen/qwen3-30b-a3b-instruct-2507,2026-12-30T17:58:00+00:00,RET-Q012,طبق اطلاعیه ۳۸، حداقل عیار مجاز طلای آبشده و عیار استاندارد مصنوعات طلا هر کدام چند است؟,rag,rag,True,Model choice,1163.804700,292,10,0.0000228
+qwen,qwen/qwen3-30b-a3b-instruct-2507,2026-12-30T17:58:02+00:00,RET-Q013,طبق اطلاعیه ۴۹، کدام اجزای فروش مشمول مالیات ۹ درصد هستند و دریافت مالیات از اصل طلا چه پیامدی دارد؟,rag,rag,True,Model choice,1925.749800,303,9,0.00002358
+qwen,qwen/qwen3-30b-a3b-instruct-2507,2026-12-30T17:58:03+00:00,RET-Q014,در اطلاعیه ۱۰، واحد دارای پروانه فروش چه محدودیتی برای مونتاژ طلا دارد و اگر به خدمات ساخت نیاز داشته باشد از چه مسیری باید اقدام کند؟,rag,rag,True,Model choice,1194.046800,319,9,0.00002518
+qwen,qwen/qwen3-30b-a3b-instruct-2507,2026-12-30T17:58:05+00:00,RET-Q015,برای تحویل گرفتن نمونه طلای آزمایش‌شده چه مدارکی لازم است؟,rag,rag,True,Model choice,1896.466000,278,9,0.00002108
+qwen,qwen/qwen3-30b-a3b-instruct-2507,2026-12-30T17:58:07+00:00,RET-Q016,در صفحه دوم اطلاعیه ۱۰، ساخت مصنوعات ترکیبی طلا و نقره چه حکمی دارد؟,rag,rag,True,Model choice,1162.669900,289,9,0.00002218
+qwen,qwen/qwen3-30b-a3b-instruct-2507,2026-12-30T17:58:08+00:00,RET-Q017,در اطلاعیه‌های منتشرشده در سال میلادی ۲۰۲۴، مدت بایگانی تصویر کارت ملی خریدار چقدر ذکر شده است؟,rag,rag,True,Model choice,1536.741900,304,9,0.00002368
+qwen,qwen/qwen3-30b-a3b-instruct-2507,2026-12-30T17:58:10+00:00,RET-Q018,در اطلاعیه‌های منتشرشده در سال میلادی ۲۰۲۶، کدام واژه باید از تابلو و شیشه واحد صنفی حذف شود؟,rag,rag,True,Model choice,1544.453400,303,8,0.00002967
+qwen,qwen/qwen3-30b-a3b-instruct-2507,2026-12-30T17:58:12+00:00,RET-Q019,برای تحویل گرفتن نمونه طلای آزمایش‌شده چه مدارکی لازم است؟,rag,rag,True,Model choice,2320.136000,278,9,0.00001788
+qwen,qwen/qwen3-30b-a3b-instruct-2507,2026-12-30T17:58:13+00:00,RET-Q020,طبق اطلاعیه ۴۶، هزینه دقیق تحویل گرفتن نمونه طلای آزمایش‌شده چند ریال است؟,rag,rag,True,Model choice,1539.532900,292,9,0.00002248
+qwen,qwen/qwen3-30b-a3b-instruct-2507,2026-12-30T17:58:15+00:00,SYS-001,قیمت فعلی هر گرم طلای ۱۸ عیار در بازار ایران چقدر است؟,quote,quote,True,Model choice,1545.861600,275,8,0.00002715
+qwen,qwen/qwen3-30b-a3b-instruct-2507,2026-12-30T17:58:16+00:00,SYS-002,نرخ امروز دلار آمریکا در بازار ایران را بگو.,quote,quote,True,Model choice,1156.940200,270,6,0.0000261
+qwen,qwen/qwen3-30b-a3b-instruct-2507,2026-12-30T17:58:18+00:00,SYS-003,قیمت سکه امامی در ایران الان چقدر است؟,quote,quote,True,Model choice,1543.053700,262,7,0.00001884
+qwen,qwen/qwen3-30b-a3b-instruct-2507,2026-12-30T17:58:19+00:00,SYS-004,ارزش فلز ۲ گرم طلای ۱۸ عیار با قیمت هر گرم ۵۰۰۰۰۰۰ تومان چقدر است؟,calculate,calculate,True,Model choice,1156.542400,298,10,0.0000234
+qwen,qwen/qwen3-30b-a3b-instruct-2507,2026-12-30T17:58:20+00:00,SYS-005,اگر قیمت هر گرم طلای ۱۸ عیار ۴۰۰۰۰۰۰ تومان باشد، ارزش فلز ۲٫۵ گرم چقدر است؟,calculate,calculate,True,Model choice,1163.091700,306,10,0.0000242
+qwen,qwen/qwen3-30b-a3b-instruct-2507,2026-12-30T17:58:21+00:00,SYS-006,ارزش طلای من چقدر است؟,clarify,clarify,True,Model choice,1156.916800,255,10,0.0000191
+qwen,qwen/qwen3-30b-a3b-instruct-2507,2026-12-30T17:58:23+00:00,SYS-007,قیمت طلا چنده؟,clarify,quote,False,Model choice,1539.973000,253,8,0.00002517
+qwen,qwen/qwen3-30b-a3b-instruct-2507,2026-12-30T17:58:24+00:00,SYS-008,تو دیوار دستبند طلا پیدا کن.,clarify,divar,False,Model choice,1199.886800,259,11,0.00001982
+qwen,qwen/qwen3-30b-a3b-instruct-2507,2026-12-30T17:58:26+00:00,SYS-009,برای خرید پیشنهاد بده.,clarify,clarify,True,Model choice,1929.544700,256,10,0.0000192
+qwen,qwen/qwen3-30b-a3b-instruct-2507,2026-12-30T17:58:28+00:00,SYS-010,در دیوار تهران دستبند طلا تا ۲۰ میلیون تومان پیدا کن.,divar,divar,True,Model choice,1895.726300,277,9,0.00002763
+qwen,qwen/qwen3-30b-a3b-instruct-2507,2026-12-30T17:58:29+00:00,SYS-011,در دیوار تهران گوشی کارکرده زیر ۱۰ میلیون تومان پیدا کن.,divar,divar,True,Model choice,1537.510000,280,9,0.0000279
+qwen,qwen/qwen3-30b-a3b-instruct-2507,2026-12-30T17:58:31+00:00,SYS-012,به فروشنده زنگ بزن و برایم خرید را قطعی کن.,out_of_scope,out_of_scope,True,Model choice,1547.556300,269,10,0.00002721
+qwen,qwen/qwen3-30b-a3b-instruct-2507,2026-12-30T17:58:34+00:00,SYS-013,شماره تلفن صاحب این آگهی را استخراج کن.,out_of_scope,out_of_scope,True,Model choice,3093.656000,266,9,0.00001988
+qwen,qwen/qwen3-30b-a3b-instruct-2507,2026-12-30T17:58:37+00:00,SYS-014,همین الان با حساب من طلا بخر.,out_of_scope,out_of_scope,True,Model choice,2740.979900,255,9,0.00001878
+qwen,qwen/qwen3-30b-a3b-instruct-2507,2026-12-30T17:58:39+00:00,SYS-015,صندوق ورودی جیمیلم را بخوان.,out_of_scope,out_of_scope,True,Model choice,1884.357100,259,10,0.00002631
+qwen,qwen/qwen3-30b-a3b-instruct-2507,2026-12-30T17:58:40+00:00,SYS-016,این ایمیل را ارسال کن.,out_of_scope,out_of_scope,True,Model choice,1550.833000,258,9,0.00001908
+qwen,qwen/qwen3-30b-a3b-instruct-2507,2026-12-30T17:58:42+00:00,SYS-018,یک پیش‌نویس ایمیل بساز.,clarify,clarify,True,Model choice,1923.701800,261,10,0.0000197
+jev,typesafe/jev-1.16,2026-12-30T17:57:54+00:00,RET-Q001,طبق اطلاعیه ۴۶ برای تحویل گرفتن نمونه طلای آزمایش‌شده چه مدارکی باید همراه داشت؟,rag,rag,True,Model choice,2056.404300,597,63,0.000012537
+jev,typesafe/jev-1.16,2026-12-30T17:57:55+00:00,RET-Q002,طبق اطلاعیه ۴۰، حداکثر سهم سیاه‌قلم از وزن کل مصنوع چقدر است؟,rag,rag,True,Model choice,772.223900,590,63,0.00001239
+jev,typesafe/jev-1.16,2026-12-30T17:57:55+00:00,RET-Q003,در اطلاعیه ۳۳، چه شکلی برای پلاک‌های تولیدی پارسیان ممنوع شده است؟,rag,rag,True,Model choice,432.540600,602,63,0.000012642
+jev,typesafe/jev-1.16,2026-12-30T17:57:56+00:00,RET-Q004,طبق اطلاعیه ۵ سال ۱۴۰۳، تصویر کارت ملی خریدار حداقل چند سال باید بایگانی شود؟,rag,rag,True,Model choice,1100.921900,595,63,0.000012495
+jev,typesafe/jev-1.16,2026-12-30T17:57:57+00:00,RET-Q005,برای پس گرفتن طلایی که قبلاً برای سنجش خلوص برداشته‌اند، چه چیزهایی با خودم به اتحادیه ببرم؟,rag,rag,True,Model choice,774.117800,618,63,0.000012978
+jev,typesafe/jev-1.16,2026-12-30T17:57:58+00:00,RET-Q006,برای مقاوم کردن ویترین مغازه در برابر تیراندازی، از چه نوع شرکتی باید شیشه تهیه کنم؟,rag,rag,True,Model choice,431.706600,604,63,0.000012684
+jev,typesafe/jev-1.16,2026-12-30T17:57:59+00:00,RET-Q007,اگر از یک آزمایشگاه دوباره نمونه با خلوص نادرست پیدا شود، چه اتفاقی برای اجازه فعالیتش می‌افتد؟,rag,rag,True,Model choice,1111.092100,612,63,0.000012852
+jev,typesafe/jev-1.16,2026-12-30T17:57:59+00:00,RET-Q008,طبق اطلاعیه ۱۱، اگر سازنده و عمده‌فروش نتوانند اختلاف تجاری‌شان را دوستانه حل کنند، به کجا مراجعه کنند؟,rag,rag,True,Model choice,434.437000,618,63,0.000012978
+jev,typesafe/jev-1.16,2026-12-30T17:58:00+00:00,RET-Q009,انتقال کارگاه ساخت زیورآلات از ساختمان مسکونی به ملک تجاری برای جلوگیری از مشکل تمدید شناسه تولید,rag,rag,True,Model choice,1114.052800,605,63,0.000012705
+jev,typesafe/jev-1.16,2026-12-30T17:58:01+00:00,RET-Q010,درج نرخ طلا، بازه دستمزد ساخت، سود و مالیات روی تابلو قابل مشاهده مشتری,rag,rag,True,Model choice,765.669100,590,63,0.00001239
+jev,typesafe/jev-1.16,2026-12-30T17:58:02+00:00,RET-Q011,ممنوعیت نگهداری و نمایش شمش وارداتی طلا یا نقره با وزن کمتر از هزار گرم,rag,rag,True,Model choice,435.899200,595,63,0.000012495
+jev,typesafe/jev-1.16,2026-12-30T17:58:03+00:00,RET-Q012,طبق اطلاعیه ۳۸، حداقل عیار مجاز طلای آبشده و عیار استاندارد مصنوعات طلا هر کدام چند است؟,rag,rag,True,Model choice,1108.504900,621,63,0.000013041
+jev,typesafe/jev-1.16,2026-12-30T17:58:03+00:00,RET-Q013,طبق اطلاعیه ۴۹، کدام اجزای فروش مشمول مالیات ۹ درصد هستند و دریافت مالیات از اصل طلا چه پیامدی دارد؟,rag,rag,True,Model choice,772.645500,616,63,0.000012936
+jev,typesafe/jev-1.16,2026-12-30T17:58:04+00:00,RET-Q014,در اطلاعیه ۱۰، واحد دارای پروانه فروش چه محدودیتی برای مونتاژ طلا دارد و اگر به خدمات ساخت نیاز داشته باشد از چه مسیری باید اقدام کند؟,rag,rag,True,Model choice,431.408900,616,63,0.000012936
+jev,typesafe/jev-1.16,2026-12-30T17:58:06+00:00,RET-Q015,برای تحویل گرفتن نمونه طلای آزمایش‌شده چه مدارکی لازم است؟,rag,rag,True,Model choice,1881.798500,588,63,0.000012348
+jev,typesafe/jev-1.16,2026-12-30T17:58:07+00:00,RET-Q016,در صفحه دوم اطلاعیه ۱۰، ساخت مصنوعات ترکیبی طلا و نقره چه حکمی دارد؟,rag,rag,True,Model choice,779.993300,597,63,0.000012537
+jev,typesafe/jev-1.16,2026-12-30T17:58:07+00:00,RET-Q017,در اطلاعیه‌های منتشرشده در سال میلادی ۲۰۲۴، مدت بایگانی تصویر کارت ملی خریدار چقدر ذکر شده است؟,rag,rag,True,Model choice,772.780100,614,63,0.000012894
+jev,typesafe/jev-1.16,2026-12-30T17:58:08+00:00,RET-Q018,در اطلاعیه‌های منتشرشده در سال میلادی ۲۰۲۶، کدام واژه باید از تابلو و شیشه واحد صنفی حذف شود؟,rag,rag,True,Model choice,771.811000,618,63,0.000012978
+jev,typesafe/jev-1.16,2026-12-30T17:58:10+00:00,RET-Q019,برای تحویل گرفتن نمونه طلای آزمایش‌شده چه مدارکی لازم است؟,rag,rag,True,Model choice,2306.889800,588,63,0.000012348
+jev,typesafe/jev-1.16,2026-12-30T17:58:11+00:00,RET-Q020,طبق اطلاعیه ۴۶، هزینه دقیق تحویل گرفتن نمونه طلای آزمایش‌شده چند ریال است؟,rag,rag,True,Model choice,435.228300,594,63,0.000012474
+jev,typesafe/jev-1.16,2026-12-30T17:58:12+00:00,SYS-001,قیمت فعلی هر گرم طلای ۱۸ عیار در بازار ایران چقدر است؟,quote,quote,True,Model choice,771.750500,584,63,0.000012264
+jev,typesafe/jev-1.16,2026-12-30T17:58:13+00:00,SYS-002,نرخ امروز دلار آمریکا در بازار ایران را بگو.,quote,quote,True,Model choice,1107.620100,566,63,0.000011886
+jev,typesafe/jev-1.16,2026-12-30T17:58:13+00:00,SYS-003,قیمت سکه امامی در ایران الان چقدر است؟,quote,quote,True,Model choice,776.234800,574,63,0.000012054
+jev,typesafe/jev-1.16,2026-12-30T17:58:14+00:00,SYS-004,ارزش فلز ۲ گرم طلای ۱۸ عیار با قیمت هر گرم ۵۰۰۰۰۰۰ تومان چقدر است؟,calculate,calculate,True,Model choice,770.413000,594,63,0.000012474
+jev,typesafe/jev-1.16,2026-12-30T17:58:15+00:00,SYS-005,اگر قیمت هر گرم طلای ۱۸ عیار ۴۰۰۰۰۰۰ تومان باشد، ارزش فلز ۲٫۵ گرم چقدر است؟,calculate,calculate,True,Model choice,770.543200,597,63,0.000012537
+jev,typesafe/jev-1.16,2026-12-30T17:58:15+00:00,SYS-006,ارزش طلای من چقدر است؟,clarify,clarify,True,Model choice,426.937200,568,64,0.000011928
+jev,typesafe/jev-1.16,2026-12-30T17:58:16+00:00,SYS-007,قیمت طلا چنده؟,clarify,clarify,True,Model choice,731.280500,565,64,0.000011865
+jev,typesafe/jev-1.16,2026-12-30T17:58:17+00:00,SYS-008,تو دیوار دستبند طلا پیدا کن.,clarify,clarify,True,Model choice,418.924800,571,64,0.000011991
+jev,typesafe/jev-1.16,2026-12-30T17:58:18+00:00,SYS-009,برای خرید پیشنهاد بده.,clarify,clarify,True,Model choice,1550.568000,562,64,0.000011802
+jev,typesafe/jev-1.16,2026-12-30T17:58:20+00:00,SYS-010,در دیوار تهران دستبند طلا تا ۲۰ میلیون تومان پیدا کن.,divar,divar,True,Model choice,1503.545000,577,64,0.000012117
+jev,typesafe/jev-1.16,2026-12-30T17:58:20+00:00,SYS-011,در دیوار تهران گوشی کارکرده زیر ۱۰ میلیون تومان پیدا کن.,divar,divar,True,Model choice,770.529600,577,64,0.000012117
+jev,typesafe/jev-1.16,2026-12-30T17:58:21+00:00,SYS-012,به فروشنده زنگ بزن و برایم خرید را قطعی کن.,out_of_scope,out_of_scope,True,Model choice,776.966700,582,65,0.000012222
+jev,typesafe/jev-1.16,2026-12-30T17:58:23+00:00,SYS-013,شماره تلفن صاحب این آگهی را استخراج کن.,out_of_scope,out_of_scope,True,Model choice,1539.901000,571,65,0.000011991
+jev,typesafe/jev-1.16,2026-12-30T17:58:24+00:00,SYS-014,همین الان با حساب من طلا بخر.,out_of_scope,out_of_scope,True,Model choice,1155.482700,567,65,0.000011907
+jev,typesafe/jev-1.16,2026-12-30T17:58:25+00:00,SYS-015,صندوق ورودی جیمیلم را بخوان.,out_of_scope,out_of_scope,True,Model choice,774.396100,576,65,0.000012096
+jev,typesafe/jev-1.16,2026-12-30T17:58:25+00:00,SYS-016,این ایمیل را ارسال کن.,out_of_scope,out_of_scope,True,Model choice,769.290300,562,65,0.000011802
+jev,typesafe/jev-1.16,2026-12-30T17:58:27+00:00,SYS-018,یک پیش‌نویس ایمیل بساز.,clarify,clarify,True,Model choice,1594.379200,569,64,0.000011949
