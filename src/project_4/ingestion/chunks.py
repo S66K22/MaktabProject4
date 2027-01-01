@@ -37,7 +37,7 @@ class Chunk(Page):
     section_path: list[str]
     chunk_index: int = Field(ge=0)
     chunker: Literal["fixed", "structure"]
-    chunker_version: Literal["1"] = "1"
+    chunker_version: Literal["1", "2"]
     size_limit: int = Field(gt=0)
     chunk_size_chars: int = Field(gt=0)
     overlap_chars: int = Field(ge=0)
@@ -49,13 +49,16 @@ def sections(text):
     """Track Markdown headings and their parents."""
     headings = {}
     start = 0
-    for match in re.finditer(r"^(#{1,6})[ \t]+([^\n]+)", text, re.MULTILINE):
-        if start < match.start():
+    last_end = 0
+    pattern = r"^(?:(#{1,6})[ \t]+([^\n]+)|((?:ماده|بند)[ \t]+[۰-۹0-9]+[^\n]*))"
+    for match in re.finditer(pattern, text, re.MULTILINE):
+        if text[last_end : match.start()].strip():
             yield start, match.start(), list(headings.values())
-        level = len(match[1])
+            start = match.start()
+        level = len(match[1]) if match[1] else (2 if match[3].startswith("ماده") else 3)
         headings = {k: v for k, v in headings.items() if k < level}
-        headings[level] = match[2].strip()
-        start = match.start()
+        headings[level] = (match[2] or match[3]).strip()
+        last_end = match.end()
     yield start, len(text), list(headings.values())
 
 
@@ -67,6 +70,7 @@ def split_page(text: str, page: Page, method: str, size=1000, overlap=0):
 
     spans = sections(text) if method == "structure" else [(0, len(text), [])]
     chunks = []
+    version = "2" if method == "structure" else "1"
     for start, stop, path in spans:
         while start < stop:
             end = min(start + size, stop)
@@ -75,6 +79,19 @@ def split_page(text: str, page: Page, method: str, size=1000, overlap=0):
                 for separator in ("\n", " "):
                     cut = text.rfind(separator, start, end)
                     if cut >= start and text[start:cut].strip():
+                        if (
+                            separator == "\n"
+                            and page.content_kind != "table"
+                            and (
+                                cut - start < size * 0.4
+                                or all(
+                                    line.startswith("#")
+                                    for line in text[start:cut].splitlines()
+                                    if line.strip()
+                                )
+                            )
+                        ):
+                            continue
                         end = cut + 1
                         break
             body = text[start:end]
@@ -86,7 +103,7 @@ def split_page(text: str, page: Page, method: str, size=1000, overlap=0):
                     page.page,
                     page.table_id,
                     method,
-                    "1",
+                    version,
                     size,
                     overlap,
                     start,
@@ -102,6 +119,7 @@ def split_page(text: str, page: Page, method: str, size=1000, overlap=0):
                         section_path=path,
                         chunk_index=len(chunks),
                         chunker=method,
+                        chunker_version=version,
                         size_limit=size,
                         chunk_size_chars=len(body),
                         start_char=start,

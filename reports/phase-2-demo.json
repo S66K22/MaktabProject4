@@ -1,0 +1,233 @@
+{
+  "fixed": {
+    "count": 8,
+    "min": 15,
+    "median": 66.5,
+    "max": 80,
+    "repeated": 48,
+    "chars": 480,
+    "lost": 1,
+    "recall1": 0.8888888888888888,
+    "recall3": 0.8888888888888888,
+    "mrr": 0.8888888888888888,
+    "cases": [
+      {
+        "question": "دوربین کجا را پوشش دهد؟",
+        "document": "shop",
+        "evidence": "دوربین باید ورودی فروشگاه را پوشش دهد.",
+        "rank": 1,
+        "intact": true,
+        "top3": [
+          "55a6eff9f710410f6bfd286970f7826e6474fe31ca39c89e497016a3df79fc33",
+          "406759c9c8bf0160dc53d66b0452fd1580eaba468a12d7b84ee7b35a0b331e01",
+          "085bf856fe53cfac216334ca2580460d9677b2f0c7b4650d322f787957cb3505"
+        ]
+      },
+      {
+        "question": "محل کلید یدکی کجاست؟",
+        "document": "shop",
+        "evidence": "کلید یدکی را در محل امن نگه دارید.",
+        "rank": null,
+        "intact": false,
+        "top3": [
+          "55a6eff9f710410f6bfd286970f7826e6474fe31ca39c89e497016a3df79fc33",
+          "406759c9c8bf0160dc53d66b0452fd1580eaba468a12d7b84ee7b35a0b331e01"
+        ]
+      },
+      {
+        "question": "در فاکتور چه بنویسیم؟",
+        "document": "shop",
+        "evidence": "وزن و عیار کالا را در فاکتور بنویسید.",
+        "rank": 1,
+        "intact": true,
+        "top3": [
+          "406759c9c8bf0160dc53d66b0452fd1580eaba468a12d7b84ee7b35a0b331e01",
+          "2c71e2f2ee3957d34386297a71d6e1b731ef3ba1901b72887caf57b26ecdcdc2",
+          "8fdb9e1872a499da0cef0e7c095447979accb8ea9df64a56afd4bfe61522bd67"
+        ]
+      },
+      {
+        "question": "نسخه دوم چه شود؟",
+        "document": "shop",
+        "evidence": "نسخه دوم را بایگانی کنید.",
+        "rank": 1,
+        "intact": true,
+        "top3": [
+          "085bf856fe53cfac216334ca2580460d9677b2f0c7b4650d322f787957cb3505",
+          "2c71e2f2ee3957d34386297a71d6e1b731ef3ba1901b72887caf57b26ecdcdc2",
+          "19b58c33b9df995beeac2615533a876b78380daca079f230e79a879a5febcc34"
+        ]
+      },
+      {
+        "question": "شماره بسته را کجا ثبت کنیم؟",
+        "document": "rules",
+        "evidence": "دفتر آبی انبار ثبت کنید.",
+        "rank": 1,
+        "intact": true,
+        "top3": [
+          "8fdb9e1872a499da0cef0e7c095447979accb8ea9df64a56afd4bfe61522bd67",
+          "55a6eff9f710410f6bfd286970f7826e6474fe31ca39c89e497016a3df79fc33",
+          "19b58c33b9df995beeac2615533a876b78380daca079f230e79a879a5febcc34"
+        ]
+      },
+      {
+        "question": "رسید بسته را به چه کسی بدهیم؟",
+        "document": "rules",
+        "evidence": "رسید بسته را به مسئول شیفت تحویل دهید.",
+        "rank": 1,
+        "intact": true,
+        "top3": [
+          "19b58c33b9df995beeac2615533a876b78380daca079f230e79a879a5febcc34",
+          "2c71e2f2ee3957d34386297a71d6e1b731ef3ba1901b72887caf57b26ecdcdc2",
+          "55a6eff9f710410f6bfd286970f7826e6474fe31ca39c89e497016a3df79fc33"
+        ]
+      },
+      {
+        "question": "رنگ پوشه بایگانی چیست؟",
+        "document": "rules",
+        "evidence": "پوشه سبز بایگانی نگه دارید.",
+        "rank": 1,
+        "intact": true,
+        "top3": [
+          "2c71e2f2ee3957d34386297a71d6e1b731ef3ba1901b72887caf57b26ecdcdc2",
+          "085bf856fe53cfac216334ca2580460d9677b2f0c7b4650d322f787957cb3505",
+          "19b58c33b9df995beeac2615533a876b78380daca079f230e79a879a5febcc34"
+        ]
+      },
+      {
+        "question": "Units for Copper",
+        "document": "stock",
+        "evidence": "Copper | 18",
+        "rank": 1,
+        "intact": true,
+        "top3": [
+          "b87997fb421c881dad37b6c42d87217cc483d9b0bd1e65f958bc637602ea2d33"
+        ]
+      },
+      {
+        "question": "Units for Silver",
+        "document": "stock",
+        "evidence": "Silver | 35",
+        "rank": 1,
+        "intact": true,
+        "top3": [
+          "b87997fb421c881dad37b6c42d87217cc483d9b0bd1e65f958bc637602ea2d33"
+        ]
+      }
+    ]
+  },
+  "structure": {
+    "count": 8,
+    "min": 15,
+    "median": 59.5,
+    "max": 74,
+    "repeated": 0,
+    "chars": 432,
+    "lost": 0,
+    "recall1": 1.0,
+    "recall3": 1.0,
+    "mrr": 1.0,
+    "cases": [
+      {
+        "question": "دوربین کجا را پوشش دهد؟",
+        "document": "shop",
+        "evidence": "دوربین باید ورودی فروشگاه را پوشش دهد.",
+        "rank": 1,
+        "intact": true,
+        "top3": [
+          "1d375c500c734d61389f46281eb8482e46bca0f0212f56ed5b5800e5541dea4e",
+          "012756f890accc6de5e567db751a25b9fa3675e998e4e8a03932908f757cef5b",
+          "861e5216c1b2ff83177b09a8e3e04802cdaf89d7b5b07849a7b410384b30177b"
+        ]
+      },
+      {
+        "question": "محل کلید یدکی کجاست؟",
+        "document": "shop",
+        "evidence": "کلید یدکی را در محل امن نگه دارید.",
+        "rank": 1,
+        "intact": true,
+        "top3": [
+          "861e5216c1b2ff83177b09a8e3e04802cdaf89d7b5b07849a7b410384b30177b"
+        ]
+      },
+      {
+        "question": "در فاکتور چه بنویسیم؟",
+        "document": "shop",
+        "evidence": "وزن و عیار کالا را در فاکتور بنویسید.",
+        "rank": 1,
+        "intact": true,
+        "top3": [
+          "012756f890accc6de5e567db751a25b9fa3675e998e4e8a03932908f757cef5b",
+          "861e5216c1b2ff83177b09a8e3e04802cdaf89d7b5b07849a7b410384b30177b",
+          "d43c5a2c6525481c59ed7fbebc44f638a952e2da977ab46a63a651c53f854404"
+        ]
+      },
+      {
+        "question": "نسخه دوم چه شود؟",
+        "document": "shop",
+        "evidence": "نسخه دوم را بایگانی کنید.",
+        "rank": 1,
+        "intact": true,
+        "top3": [
+          "012756f890accc6de5e567db751a25b9fa3675e998e4e8a03932908f757cef5b",
+          "d43c5a2c6525481c59ed7fbebc44f638a952e2da977ab46a63a651c53f854404"
+        ]
+      },
+      {
+        "question": "شماره بسته را کجا ثبت کنیم؟",
+        "document": "rules",
+        "evidence": "دفتر آبی انبار ثبت کنید.",
+        "rank": 1,
+        "intact": true,
+        "top3": [
+          "e67465b7a1723edcbf895fae0b0363353f3e742ce6b7a37fbdc13e7f7bc5f784",
+          "012756f890accc6de5e567db751a25b9fa3675e998e4e8a03932908f757cef5b",
+          "f020216a6ce8d634d08e9cddd8e3768b4038ebdf2fec0f25b7e52836585adf70"
+        ]
+      },
+      {
+        "question": "رسید بسته را به چه کسی بدهیم؟",
+        "document": "rules",
+        "evidence": "رسید بسته را به مسئول شیفت تحویل دهید.",
+        "rank": 1,
+        "intact": true,
+        "top3": [
+          "f020216a6ce8d634d08e9cddd8e3768b4038ebdf2fec0f25b7e52836585adf70",
+          "012756f890accc6de5e567db751a25b9fa3675e998e4e8a03932908f757cef5b",
+          "d43c5a2c6525481c59ed7fbebc44f638a952e2da977ab46a63a651c53f854404"
+        ]
+      },
+      {
+        "question": "رنگ پوشه بایگانی چیست؟",
+        "document": "rules",
+        "evidence": "پوشه سبز بایگانی نگه دارید.",
+        "rank": 1,
+        "intact": true,
+        "top3": [
+          "d43c5a2c6525481c59ed7fbebc44f638a952e2da977ab46a63a651c53f854404",
+          "012756f890accc6de5e567db751a25b9fa3675e998e4e8a03932908f757cef5b"
+        ]
+      },
+      {
+        "question": "Units for Copper",
+        "document": "stock",
+        "evidence": "Copper | 18",
+        "rank": 1,
+        "intact": true,
+        "top3": [
+          "62cbe627f6edf43014a33325313b551c789e91dcdd50393fe5fa42843608085f"
+        ]
+      },
+      {
+        "question": "Units for Silver",
+        "document": "stock",
+        "evidence": "Silver | 35",
+        "rank": 1,
+        "intact": true,
+        "top3": [
+          "62cbe627f6edf43014a33325313b551c789e91dcdd50393fe5fa42843608085f"
+        ]
+      }
+    ]
+  }
+}

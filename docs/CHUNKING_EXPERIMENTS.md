@@ -1,23 +1,15 @@
-# Phase 2 | First chunking experiment
+# Phase 2 chunking experiments
 
-Run `python -m project_4.ingestion.chunk_demo` from the project environment.
-It validates each record against [the schema](CHUNK_METADATA_SCHEMA.json)
-and writes [seven sample records](../data/processed/chunks.sample.jsonl).
-Both methods use the same 175-character fictional Persian shop guide.
-Keep the sample out of the real search index.
+Run `python -m project_4.ingestion.chunk_demo` to regenerate [six records](../data/processed/chunks.sample.jsonl) for one 175-character Persian shop guide.
+Run `python -m project_4.evaluation.phase2` for the [three-file experiment](../reports/phase-2.md).
 
-| Version 1 method | Character limit | Chunk lengths | Repeated characters |
+| Method | Limit | Lengths for the shop guide | Repeated characters |
 |---|---:|---|---:|
-| Fixed windows | 80 | 80, 80, 39 | 24 |
-| Markdown headings | 80 | 18, 48, 35, 74 | 0 |
+| Fixed v1 | 80 | 80, 80, 39 | 24 |
+| Structure v2 | 80 | 66, 35, 74 | 0 |
 
-Fixed windows advance 68 characters. The last 12 characters of one window
-appear at the start of the next. A window can mix security and invoicing.
-The second method keeps these topics separate. Long sections split at a
-line break, then a space, then the size limit. Each piece keeps its heading
-path. A heading alone can make a short chunk with little useful information.
+Fixed windows advance by 68 characters. Structure v2 keeps the title with the next heading, removing the isolated 18-character title produced by v1. It preserves Markdown parents and recognizes numbered ماده and بند lines. Oversized prose prefers a newline after about 40% of the window, then a space, then the hard limit. Table blocks prefer whole lines. No overlap is added in structure mode.
 
-Offsets count characters from zero and exclude the end position. Chunk
-numbers restart on each page. The synthetic timestamp is a fixed test value.
-The sample tests boundaries and metadata only. Compare retrieval on identical
-approved documents and questions before choosing a method.
+For approved inputs the comparison uses 1,000 characters per chunk, with 100 shared characters for fixed and zero for structure. Search uses cosine similarity over word counts, with the same scoring function for both methods. It excludes zero scores and breaks ties in input order. The comparison includes each of the 18 answerable shared retrieval cases. Complete evidence at 3 requires every expected quote on the right document and page within the first three results. Missing documents and OCR spelling changes can lower this score. Two questions with no evidence need a separate abstention test.
+
+See [input requirements](INGESTION_PIPELINE.md). The approved comparison has not yet run.
