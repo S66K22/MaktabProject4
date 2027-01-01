@@ -1,6 +1,10 @@
 # Project 4 plan
 
-## Current work · Phase 1 router comparison
+## Current work · Phase 2
+
+The [snapshot comparison](../reports/phase-2.md) selected structure v2. The reviewed source export is pending permission evidence. The offline evaluation writes no notice text.
+
+## Phase 1 router comparison
 
 The [v4 comparison](../reports/phase-1.md) covers rules, Qwen and Jev on 37
 Persian cases. Jev is the selected router. Start with the

@@ -1,0 +1,292 @@
+{
+  "snapshot_sha256": "bb53604b17766d579883689157ff626be0ff45b4beabfd876be69a64b2e4b7cd",
+  "benchmark_sha256": "f71298702a878d30340afa26d1b3f4be6119e3801706daf8a2ff38dd33af8c62",
+  "pages": 33,
+  "documents": 31,
+  "unanswerable": [
+    "Q019",
+    "Q020"
+  ],
+  "fixed": {
+    "count": 65,
+    "minimum": 106,
+    "median": 958,
+    "maximum": 1000,
+    "mrr": 0.6443173565722585,
+    "with_headings": 0,
+    "chars": 47731,
+    "repeated": 3200,
+    "passages": 22,
+    "intact": 22,
+    "found_at_3": 13,
+    "recall_at_3": 0.5909090909090909,
+    "complete_at_3": 10,
+    "cases": {
+      "Q001": [
+        {
+          "intact": true,
+          "rank": 1
+        }
+      ],
+      "Q002": [
+        {
+          "intact": true,
+          "rank": 2
+        }
+      ],
+      "Q003": [
+        {
+          "intact": true,
+          "rank": 1
+        }
+      ],
+      "Q004": [
+        {
+          "intact": true,
+          "rank": 1
+        }
+      ],
+      "Q005": [
+        {
+          "intact": true,
+          "rank": 15
+        }
+      ],
+      "Q006": [
+        {
+          "intact": true,
+          "rank": 17
+        }
+      ],
+      "Q007": [
+        {
+          "intact": true,
+          "rank": 1
+        }
+      ],
+      "Q008": [
+        {
+          "intact": true,
+          "rank": 1
+        }
+      ],
+      "Q009": [
+        {
+          "intact": true,
+          "rank": 45
+        },
+        {
+          "intact": true,
+          "rank": 45
+        }
+      ],
+      "Q010": [
+        {
+          "intact": true,
+          "rank": 1
+        }
+      ],
+      "Q011": [
+        {
+          "intact": true,
+          "rank": 1
+        }
+      ],
+      "Q012": [
+        {
+          "intact": true,
+          "rank": 3
+        },
+        {
+          "intact": true,
+          "rank": 6
+        }
+      ],
+      "Q013": [
+        {
+          "intact": true,
+          "rank": 1
+        },
+        {
+          "intact": true,
+          "rank": 2
+        }
+      ],
+      "Q014": [
+        {
+          "intact": true,
+          "rank": 4
+        },
+        {
+          "intact": true,
+          "rank": 1
+        }
+      ],
+      "Q015": [
+        {
+          "intact": true,
+          "rank": 1
+        }
+      ],
+      "Q016": [
+        {
+          "intact": true,
+          "rank": 6
+        }
+      ],
+      "Q017": [
+        {
+          "intact": true,
+          "rank": 5
+        }
+      ],
+      "Q018": [
+        {
+          "intact": true,
+          "rank": 4
+        }
+      ]
+    }
+  },
+  "structure": {
+    "count": 62,
+    "minimum": 38,
+    "median": 922.5,
+    "maximum": 1000,
+    "mrr": 0.6589065255731923,
+    "with_headings": 0,
+    "chars": 44531,
+    "repeated": 0,
+    "passages": 22,
+    "intact": 22,
+    "found_at_3": 14,
+    "recall_at_3": 0.6363636363636364,
+    "complete_at_3": 11,
+    "cases": {
+      "Q001": [
+        {
+          "intact": true,
+          "rank": 1
+        }
+      ],
+      "Q002": [
+        {
+          "intact": true,
+          "rank": 1
+        }
+      ],
+      "Q003": [
+        {
+          "intact": true,
+          "rank": 1
+        }
+      ],
+      "Q004": [
+        {
+          "intact": true,
+          "rank": 1
+        }
+      ],
+      "Q005": [
+        {
+          "intact": true,
+          "rank": 15
+        }
+      ],
+      "Q006": [
+        {
+          "intact": true,
+          "rank": 14
+        }
+      ],
+      "Q007": [
+        {
+          "intact": true,
+          "rank": 1
+        }
+      ],
+      "Q008": [
+        {
+          "intact": true,
+          "rank": 1
+        }
+      ],
+      "Q009": [
+        {
+          "intact": true,
+          "rank": 45
+        },
+        {
+          "intact": true,
+          "rank": 45
+        }
+      ],
+      "Q010": [
+        {
+          "intact": true,
+          "rank": 1
+        }
+      ],
+      "Q011": [
+        {
+          "intact": true,
+          "rank": 1
+        }
+      ],
+      "Q012": [
+        {
+          "intact": true,
+          "rank": 5
+        },
+        {
+          "intact": true,
+          "rank": 2
+        }
+      ],
+      "Q013": [
+        {
+          "intact": true,
+          "rank": 1
+        },
+        {
+          "intact": true,
+          "rank": 2
+        }
+      ],
+      "Q014": [
+        {
+          "intact": true,
+          "rank": 3
+        },
+        {
+          "intact": true,
+          "rank": 1
+        }
+      ],
+      "Q015": [
+        {
+          "intact": true,
+          "rank": 2
+        }
+      ],
+      "Q016": [
+        {
+          "intact": true,
+          "rank": 5
+        }
+      ],
+      "Q017": [
+        {
+          "intact": true,
+          "rank": 4
+        }
+      ],
+      "Q018": [
+        {
+          "intact": true,
+          "rank": 4
+        }
+      ]
+    }
+  }
+}

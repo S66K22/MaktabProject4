@@ -1,6 +1,24 @@
-# Phase 2 | Ingestion and retrieval pilot
+# Phase 2 | Document splitting and retrieval
 
-Structure v2 kept the full answer together for all nine sample questions. Use it as the next candidate. Its performance on the shared Persian benchmark remains unknown.
+Select **structure v2** for the next retrieval experiment. It kept every expected passage intact and used 3,200 fewer repeated characters. The advantage was small and specific to this local snapshot.
+
+## Persian benchmark on the frozen Phase 0 snapshot
+
+The offline audit reconstructed 33 pages from 64 existing chunks across 31 Estjt notices. It checked overlapping text for agreement, then used the same page boundaries and questions for both methods. Each method had a 1,000-character limit. Both used cosine similarity over word counts. Scores of zero were excluded. Q019 and Q020 have no reference evidence and belong in an abstention test.
+
+| Measurement | Fixed v1, overlap 100 | Structure v2, overlap 0 |
+|---|---:|---:|
+| Chunks | 65 | 62 |
+| Minimum / median / maximum characters | 106 / 958 / 1,000 | 38 / 922.5 / 1,000 |
+| Repeated / total characters | 3,200 / 47,731 (6.70%) | 0 / 44,531 |
+| Complete passages preserved | 22/22 | 22/22 |
+| Passage Recall@3 | 13/22 (59.09%) | 14/22 (63.64%) |
+| Questions with all evidence in top three | 10/18 (55.56%) | 11/18 (61.11%) |
+| Mean reciprocal rank of first matching passage | 0.6443 | 0.6589 |
+
+For Q014 the two ranks changed from 4 and 1 to 3 and 1. Q012 still missed one passage, even though one rank improved. For Q006, the glass supplier requirement moved from rank 17 to 14. Its text survived both splits. The search failed to rank it high enough. Test semantic retrieval on these misses.
+
+No heading pattern matched the frozen OCR. Structure v2 used line and word boundaries. The two methods also differed in overlap, so the result cannot isolate the effect of headings. This is an offline audit of existing data. Only hashes, counts, question IDs and ranks are saved in the [snapshot report](phase-2-snapshot.json). Original data stays local.
 
 ## Measured results on original examples
 
@@ -19,6 +37,6 @@ I compared the original page 1 image of Estjt notice b9b67283da89c441 (notice 51
 
 ## Remaining work
 
-All 76 source-register entries still have unspecified permission. No approved manifest was available. The real chunks.jsonl and approved comparison were not generated. Review permitted files and redactions, then run the [approved workflow](../docs/INGESTION_PIPELINE.md). Confirm table layout and assess missing context on those results before final selection.
+All 76 source-register entries still have unspecified permission. No approved manifest was available. The final chunks.jsonl and a comparison on the reviewed export remain pending. Review permitted files and redactions, then run the [approved workflow](../docs/INGESTION_PIPELINE.md). Confirm table layout and recheck the chosen splitter on those results.
 
 [Experiment settings](../docs/CHUNKING_EXPERIMENTS.md) · [Question-level results](phase-2-demo.json)

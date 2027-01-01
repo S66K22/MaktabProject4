@@ -62,15 +62,13 @@ def sections(text):
     yield start, len(text), list(headings.values())
 
 
-def split_page(text: str, page: Page, method: str, size=1000, overlap=0):
+def boundaries(text, method, size, overlap, content_kind="text"):
     if method not in ("fixed", "structure"):
         raise ValueError("Choose fixed or structure.")
     if not 0 <= overlap < size or (method == "structure" and overlap):
         raise ValueError("Overlap must be smaller than size and zero for structure.")
 
     spans = sections(text) if method == "structure" else [(0, len(text), [])]
-    chunks = []
-    version = "2" if method == "structure" else "1"
     for start, stop, path in spans:
         while start < stop:
             end = min(start + size, stop)
@@ -81,7 +79,7 @@ def split_page(text: str, page: Page, method: str, size=1000, overlap=0):
                     if cut >= start and text[start:cut].strip():
                         if (
                             separator == "\n"
-                            and page.content_kind != "table"
+                            and content_kind != "table"
                             and (
                                 cut - start < size * 0.4
                                 or all(
@@ -94,42 +92,47 @@ def split_page(text: str, page: Page, method: str, size=1000, overlap=0):
                             continue
                         end = cut + 1
                         break
-            body = text[start:end]
-            if body.strip():
-                identity = [
-                    page.source_id,
-                    page.document_id,
-                    page.document_hash,
-                    page.page,
-                    page.table_id,
-                    method,
-                    version,
-                    size,
-                    overlap,
-                    start,
-                    end,
-                    body,
-                ]
-                key = hashlib.sha256(json.dumps(identity).encode()).hexdigest()
-                chunks.append(
-                    Chunk(
-                        **page.model_dump(),
-                        chunk_id=key,
-                        text=body,
-                        section_path=path,
-                        chunk_index=len(chunks),
-                        chunker=method,
-                        chunker_version=version,
-                        size_limit=size,
-                        chunk_size_chars=len(body),
-                        start_char=start,
-                        end_char=end,
-                        overlap_chars=max(0, chunks[-1].end_char - start)
-                        if chunks
-                        else 0,
-                    )
-                )
+            if text[start:end].strip():
+                yield start, end, path
             if end == stop:
                 break
             start = end - overlap
+
+
+def split_page(text: str, page: Page, method: str, size=1000, overlap=0):
+    chunks = []
+    version = "2" if method == "structure" else "1"
+    for start, end, path in boundaries(text, method, size, overlap, page.content_kind):
+        body = text[start:end]
+        identity = [
+            page.source_id,
+            page.document_id,
+            page.document_hash,
+            page.page,
+            page.table_id,
+            method,
+            version,
+            size,
+            overlap,
+            start,
+            end,
+            body,
+        ]
+        key = hashlib.sha256(json.dumps(identity).encode()).hexdigest()
+        chunks.append(
+            Chunk(
+                **page.model_dump(),
+                chunk_id=key,
+                text=body,
+                section_path=path,
+                chunk_index=len(chunks),
+                chunker=method,
+                chunker_version=version,
+                size_limit=size,
+                chunk_size_chars=len(body),
+                start_char=start,
+                end_char=end,
+                overlap_chars=max(0, chunks[-1].end_char - start) if chunks else 0,
+            )
+        )
     return chunks
